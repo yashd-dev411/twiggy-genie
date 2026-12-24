@@ -377,8 +377,8 @@ function ProfileModalInner() {
             </div>
           </div>
           <p className="mt-2 text-[11px] leading-relaxed text-muted">
-            This is a gentle target, not a hard cap: when a treat goes over, Genie says by how much and lets you decide.
-            Explicit “under ₹X” requests are always treated as a limit.
+            This is a gentle target, not a hard cap: when a treat goes over, Genie says by how much and asks for one
+            extra yes before placing the order. Explicit “under ₹X” requests are always treated as a limit.
           </p>
         </div>
 
@@ -423,8 +423,10 @@ function ProfileModalInner() {
           </button>
         </div>
         <p className="mt-4 text-[10.5px] leading-relaxed text-faint">
-          Signed in as {user.email}. This preview stores your account, cart and orders locally in this browser; the
-          accompanying Node server applies the same rules with server-side accounts.
+          Signed in as {user.email}.{" "}
+          {runtime.isRemote()
+            ? "Your account, cart and orders are stored on the Twiggy server and every order goes through its MCP tools."
+            : "This standalone browser preview stores your account, cart and orders in this browser; the Node server applies the same rules with SQLite-backed accounts."}
         </p>
       </div>
     </Modal>
@@ -646,7 +648,7 @@ function DishMenuInner({ restaurantId }: { restaurantId: string }) {
 // ---------------------------------------------------------------------------
 
 const TOOL_SUMMARY: Array<{ name: string; args: string; text: string }> = [
-  { name: "search_restaurants", args: "city? · cuisine? · query? · veg? · max_price? · min_rating? · max_eta_minutes? · open_now? · limit?", text: "Find kitchens with the dishes and filters that fit. Closed kitchens are returned only when explicitly asked for." },
+  { name: "search_restaurants", args: "city? · cuisine? · query? · veg? · nonveg? · jain? · max_price? · min_rating? · max_eta_minutes? · max_distance_km? · open_now? · limit?", text: "Find kitchens with the dishes and filters that fit. Closed kitchens are returned only when explicitly asked for." },
   { name: "get_menu", args: "restaurant_id", text: "The 25-dish menu, annotated per user: allowed, safety_issues, ETA per dish, all-in estimate." },
   { name: "add_to_cart", args: "dish_id · quantity · mode? · allow_replace?", text: "Add, set or remove a line. Rejects a closed kitchen, another city, a diet conflict or an allergen." },
   { name: "view_cart", args: "—", text: "Live cart: lines, fees, delivery ETA, budget position and warnings." },
@@ -660,7 +662,7 @@ const HOW_A_YES_WORKS = [
   "preview_order revalidates the cart and writes a confirmation row: user id, cart version, total, expiry.",
   "place_order checks that row first — owner, unused, unexpired, same cart version, same total, kitchen still open.",
   "Any cart edit bumps the version, so the old id is dead. One kitchen per order is enforced in the backend.",
-  "Anything above ₹2,000 gets a second, explicit yes from Genie before place_order is even attempted.",
+  "Anything above ₹2,000 or over your usual profile budget gets a second, explicit yes before place_order is attempted.",
 ];
 
 type EvalFilter = "all" | "failures" | "official" | "extras";
@@ -780,8 +782,19 @@ function EngineRoomInner() {
 
 Authorization: Bearer <token>   →   POST /mcp`}</pre>
             <p className="mt-2 text-[10.5px] leading-relaxed text-cream/35">
-              The Node server in <span className="font-mono">server/</span> exposes this contract for real MCP clients.
-              This browser preview runs the same backend and guardrails on-device, persisted only in this browser.
+              {runtime.isRemote() ? (
+                <>
+                  This app is served by the Node server in <span className="font-mono">server/</span>. Every tool call goes
+                  to <span className="font-mono">POST /mcp</span> with your per-user bearer token; accounts, carts and
+                  orders live in SQLite on the server.
+                </>
+              ) : (
+                <>
+                  The Node server in <span className="font-mono">server/</span> exposes this contract for real MCP clients.
+                  This standalone browser preview runs the same backend and guardrails on-device, persisted only in this
+                  browser.
+                </>
+              )}
             </p>
           </div>
 

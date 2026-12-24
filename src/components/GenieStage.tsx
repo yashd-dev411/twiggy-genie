@@ -8,6 +8,7 @@ import {
   CircleAlert,
   Clock,
   Flame,
+  History,
   Leaf,
   MapPin,
   Mic,
@@ -63,13 +64,23 @@ interface ContextChip {
 function localContext(city: string): { context_line: string; suggestions: ContextChip[] } {
   const hour = new Date().getHours();
   const part = hour < 5 ? "Late night" : hour < 11 ? "Morning" : hour < 16 ? "Afternoon" : hour < 19 ? "Evening" : hour < 23 ? "Night" : "Late night";
+  const timeChip =
+    hour < 5
+      ? { label: "A cosy late-night dinner under ₹350", prompt: "A cosy late-night dinner under ₹350" }
+      : hour < 11
+        ? { label: "A light breakfast under ₹250", prompt: "A light breakfast under ₹250" }
+        : hour < 16
+          ? { label: "A light lunch under ₹300", prompt: "A light lunch under ₹300" }
+          : hour < 19
+            ? { label: "A quick dinner under ₹350", prompt: "A quick dinner under ₹350" }
+            : hour < 23
+              ? { label: "A cosy dinner under ₹350", prompt: "A cosy dinner under ₹350" }
+              : { label: "A cosy late-night dinner under ₹350", prompt: "A cosy late-night dinner under ₹350" };
   return {
     context_line: `${part} in ${city} · time-of-day picks`,
     suggestions: [
-      { label: "Something spicy, under ₹300", prompt: "Something spicy, under ₹300", reason: `A ${part.toLowerCase()} pick under ₹300.` },
-      hour >= 19 || hour < 5
-        ? { label: "Surprise me with dinner", prompt: "Surprise me with dinner", reason: "Let Genie pick a safe dinner." }
-        : { label: "A light Jain lunch", prompt: "A light Jain lunch", reason: "Lighter plates suit this time." },
+      { ...timeChip, reason: `A ${part.toLowerCase()} pick that fits the hour.` },
+      { label: "A light Jain meal", prompt: "A light Jain meal under ₹300", reason: "Lighter plates suit this time." },
     ],
   };
 }
@@ -95,6 +106,16 @@ function ContextSuggestions({ city, busy }: { city: string; busy: boolean }) {
     };
   }, [city]);
   if (!context) return null;
+  const starterPrompts = new Set(starterChips(city).map((chip) => chip.value));
+  const visible = context.suggestions.filter((chip) => !starterPrompts.has(chip.prompt));
+  if (visible.length === 0) {
+    return (
+      <p className="mt-4 flex items-center gap-1.5 text-[11.5px] font-medium text-muted">
+        <Clock size={12} className="shrink-0 text-flame" />
+        {context.context_line}
+      </p>
+    );
+  }
   return (
     <div className="mt-4 rounded-[18px] border border-ink/[0.07] bg-white/45 px-3.5 py-3">
       <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-muted">
@@ -102,7 +123,7 @@ function ContextSuggestions({ city, busy }: { city: string; busy: boolean }) {
         {context.context_line}
       </p>
       <div className="mt-2 flex flex-wrap gap-1.5">
-        {context.suggestions.map((chip) => (
+        {visible.map((chip) => (
           <button
             key={chip.prompt}
             type="button"
@@ -177,7 +198,7 @@ export default function GenieStage() {
             title="See the MCP tool contract and Genie's evaluation results"
           >
             <Activity size={13} className="text-sage-deep" />
-            MCP · live
+            {runtime.isRemote() ? "MCP · live" : "Local preview"}
           </button>
           {hasConversation && (
             <button
@@ -233,6 +254,18 @@ function Landing() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
+              {state.orders.length > 0 && (
+                <button
+                  type="button"
+                  disabled={state.busy}
+                  onClick={() => void runtime.sendMessage("my usual")}
+                  title="Rebuild your last order, checked against your profile"
+                  className="group inline-flex items-center gap-2 rounded-full border border-sage-deep/25 bg-sage/55 px-3.5 py-2.5 text-[12.5px] font-semibold text-ink shadow-[0_1px_0_rgba(255,255,255,.7)_inset] transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-deep/45 hover:bg-sage/80 disabled:opacity-50"
+                >
+                  <History size={14} strokeWidth={2} className="text-sage-deep" />
+                  My usual
+                </button>
+              )}
               {chips.map((chip) => {
                 const Icon = chip.icon;
                 return (
@@ -681,8 +714,9 @@ function PreviewCard({ preview, stage }: { preview: Preview; stage: "confirm" | 
   const state = useRuntime();
   const live = runtime.isLiveConfirmation(preview.confirmation_id, stage);
   const active = live && !state.busy;
+  const needsSecond = preview.large_order || preview.over_budget;
   const actionLabel =
-    stage === "second" ? "Yes, place it" : preview.large_order ? "Yes, continue with my order" : "Yes, place my order";
+    stage === "second" ? "Yes, place it" : needsSecond ? "Yes, continue with my order" : "Yes, place my order";
 
   function confirm() {
     if (!active) return;
@@ -702,7 +736,9 @@ function PreviewCard({ preview, stage }: { preview: Preview; stage: "confirm" | 
       ? "One last yes"
       : preview.large_order
         ? "Above ₹2,000 · two yeses"
-        : "Awaiting your yes"
+        : preview.over_budget
+          ? "Over budget · two yeses"
+          : "Awaiting your yes"
     : "Out of date";
 
   return (
@@ -742,7 +778,10 @@ function PreviewCard({ preview, stage }: { preview: Preview; stage: "confirm" | 
 
       {stage === "second" && (
         <p className="mx-4 mb-3 rounded-[16px] border border-sun/60 bg-sun/20 px-3.5 py-2.5 text-[12px] leading-relaxed text-ink/80 sm:mx-5">
-          This is the extra check for orders above ₹2,000. One more yes and I'll send it to the kitchen.
+          {preview.large_order
+            ? "This is the extra check for orders above ₹2,000."
+            : "This is the extra check for orders over your usual budget."}{" "}
+          One more yes and I'll send it to the kitchen.
         </p>
       )}
 
@@ -809,8 +848,10 @@ function PreviewCard({ preview, stage }: { preview: Preview; stage: "confirm" | 
 
         {preview.over_budget && (
           <p className="mt-3 rounded-[15px] border border-flame/15 bg-flame-soft/65 px-3.5 py-2.5 text-[12px] leading-relaxed text-flame-2">
-            That's {inr(preview.total - preview.budget)} over your usual {inr(preview.budget)} budget. Fine for a treat —
-            just checking you meant it.
+            That's {inr(preview.total - preview.budget)} over your usual {inr(preview.budget)} budget.{" "}
+            {stage === "second"
+              ? "One more yes places it as a treat."
+              : "Tap yes to continue as a treat — Genie will ask for one more yes before placing."}
           </p>
         )}
         {preview.large_order && (

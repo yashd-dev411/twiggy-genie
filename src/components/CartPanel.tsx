@@ -28,6 +28,7 @@ export default function CartPanel({
   const pending = state.agent.pending;
   const pendingLive = Boolean(pending && pending.cart_version === cart.cart.version);
   const previewLarge = Boolean(pending?.preview.large_order);
+  const previewOverBudget = Boolean(pending?.preview.over_budget);
   const blockedByWarning = !cart.empty && (cart.warnings.length > 0 || !cart.restaurant?.is_open);
 
   function handlePrimary() {
@@ -39,7 +40,7 @@ export default function CartPanel({
     const label =
       pending.stage === "second"
         ? "Yes, place it"
-        : pending.preview.large_order
+        : pending.preview.large_order || pending.preview.over_budget
           ? "Yes, continue with my order"
           : "Yes, place my order";
     void runtime.runAction(
@@ -52,7 +53,7 @@ export default function CartPanel({
     if (state.busy) return "One moment…";
     if (pendingLive && pending) {
       if (pending.stage === "second") return `Confirm again · ${inr(pending.total)}`;
-      if (pending.preview.large_order) return `Confirm order · ${inr(pending.total)}`;
+      if (pending.preview.large_order || pending.preview.over_budget) return `Confirm order · ${inr(pending.total)}`;
       return `Place order · ${inr(pending.total)}`;
     }
     return `Review & confirm · ${inr(cart.total)}`;
@@ -65,7 +66,9 @@ export default function CartPanel({
         ? "One last yes. This places the order at the total you confirmed."
         : previewLarge
           ? "This one's above ₹2,000, so Genie will ask for one more yes before placing."
-          : "Awaiting your yes. Placing here uses the same confirmation Genie just showed.";
+          : previewOverBudget
+            ? "This one's over your usual budget, so Genie will ask for one more yes before placing."
+            : "Awaiting your yes. Placing here uses the same confirmation Genie just showed.";
   } else {
     caption = "Genie re-checks your budget, allergies and the live bill before asking for a yes.";
   }
@@ -170,7 +173,7 @@ export default function CartPanel({
             </div>
             <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-cream/35">
               <ShieldCheck size={11} />
-              8 MCP tools connected · safety checks on every dish
+              {runtime.isRemote() ? "8 MCP tools connected" : "8 tools"} · safety checks on every dish
             </p>
           </div>
         </div>

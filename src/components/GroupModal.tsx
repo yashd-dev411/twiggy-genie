@@ -613,7 +613,7 @@ export default function GroupModal() {
                     onClick={leaveGroup}
                     className="mt-3 text-[11.5px] font-semibold text-muted underline decoration-ink/20 underline-offset-4 hover:text-ink"
                   >
-                    Leave this group on this device
+                    Leave this group
                   </button>
                 </div>
 

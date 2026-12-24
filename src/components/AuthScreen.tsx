@@ -81,7 +81,7 @@ export default function AuthScreen() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sun opacity-60" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sun" />
               </span>
-              MCP-connected
+              {runtime.isRemote() ? "MCP-connected" : "Local preview"}
             </span>
           </div>
 
@@ -333,7 +333,10 @@ export default function AuthScreen() {
 
             <p className="mt-5 text-center text-[11.5px] leading-relaxed text-muted">
               Demo credentials for the sign-in form: <span className="font-medium text-ink/70">demo@twiggy.in</span> /{" "}
-              <span className="font-medium text-ink/70">genie123</span>. This preview keeps accounts on this device.
+              <span className="font-medium text-ink/70">genie123</span>.{" "}
+              {runtime.isRemote()
+                ? "Accounts, carts and orders are saved on the Twiggy server."
+                : "This standalone preview keeps accounts in this browser."}
             </p>
           </div>
         </section>

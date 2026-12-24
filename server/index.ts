@@ -490,37 +490,47 @@ async function handleContext(_req: IncomingMessage, res: ServerResponse, url: UR
 
   type Chip = { label: string; prompt: string; reason: string };
   const dessert = DESSERT_CITIES.has(city) ? { label: "A dessert under ₹150", prompt: "A dessert under ₹150" } : { label: "A biryani for two", prompt: "A biryani for two" };
-  const spicy = { label: "Something spicy, under ₹300", prompt: "Something spicy, under ₹300" };
-  const jain = { label: "A light Jain lunch", prompt: "A light Jain lunch" };
+  const jain = { label: "A light Jain meal", prompt: "A light Jain meal under ₹300" };
   const dinner = { label: "Surprise me with dinner", prompt: "Surprise me with dinner" };
   const rain = Boolean(weather.available && weather.is_rain);
-  const hot = Boolean(weather.available && typeof weather.temp_c === "number" && weather.temp_c >= 32);
-  const cold = Boolean(weather.available && typeof weather.temp_c === "number" && weather.temp_c <= 18);
+  const hot = Boolean(weather.available && typeof weather.temp_c === "number" && weather.temp_c >= 30);
+  const cold = Boolean(weather.available && typeof weather.temp_c === "number" && weather.temp_c <= 22);
+  const timeChip =
+    timeOfDay === "morning"
+      ? { label: "A light breakfast under ₹250", prompt: "A light breakfast under ₹250" }
+      : timeOfDay === "afternoon"
+        ? { label: "A light lunch under ₹300", prompt: "A light lunch under ₹300" }
+        : timeOfDay === "evening"
+          ? { label: "A quick dinner under ₹350", prompt: "A quick dinner under ₹350" }
+          : timeOfDay === "night"
+            ? { label: "A cosy dinner under ₹350", prompt: "A cosy dinner under ₹350" }
+            : { label: "A cosy late-night dinner under ₹350", prompt: "A cosy late-night dinner under ₹350" };
 
   const ordered: Chip[] = [];
-  const add = (chip: { label: string; prompt: string }, reason: string, label?: string) => {
+  const add = (chip: { label: string; prompt: string }, reason: string) => {
     if (ordered.some((c) => c.prompt === chip.prompt)) return;
-    ordered.push({ label: label ?? chip.label, prompt: chip.prompt, reason });
+    ordered.push({ label: chip.label, prompt: chip.prompt, reason });
   };
-  if (rain) add(spicy, "It is raining — warm, spicy food fits the weather.", "Something warm for the rain");
-  if (hot) add(dessert, `It is ${weather.temp_c}°C — something cooling fits.`, DESSERT_CITIES.has(city) ? "Something cooling: dessert under ₹150" : undefined);
-  if (cold) add(spicy, `It is ${weather.temp_c}°C — warm spice fits a cold ${timeOfDay}.`);
-  if (timeOfDay === "morning" || timeOfDay === "afternoon") {
-    add(jain, `Lighter plates suit the ${timeOfDay}.`);
-    add(spicy, "A spicy pick under ₹300.");
-    add(dessert, "A sweet finish under ₹150.");
-    add(dinner, "Let Genie pick a safe dinner.");
-  } else if (timeOfDay === "late night") {
-    add(dinner, "Late-night cravings — Genie picks from open kitchens.");
-    add(spicy, "Open kitchens, spicy under ₹300.");
-    add(jain, "A light Jain option, even late.");
-    add(dessert, "A late-night sweet under ₹150.");
-  } else {
-    add(spicy, `A ${timeOfDay} favourite under ₹300.`);
-    add(dinner, `Let Genie pick a safe ${timeOfDay} dinner.`);
-    add(jain, "A light Jain option.");
-    add(dessert, "A dessert to finish.");
+  if (rain) {
+    add(
+      { label: "Something warm for the rain", prompt: "Something warm and spicy under ₹300" },
+      "It is raining — a warm, spicy dish fits the weather.",
+    );
+  } else if (hot) {
+    add(
+      { label: `Something cooling for ${weather.temp_c}°C`, prompt: "Something light and cooling under ₹250" },
+      `It is ${weather.temp_c}°C — something light and cooling fits.`,
+    );
+  } else if (cold) {
+    add(
+      { label: `Warm up for this cool ${timeOfDay}`, prompt: "Something warm and spicy under ₹300" },
+      `It is ${weather.temp_c}°C — warm spice fits a cool ${timeOfDay}.`,
+    );
   }
+  add(timeChip, `A ${timeOfDay} pick that fits the hour.`);
+  add(jain, `Lighter plates suit the ${timeOfDay}.`);
+  add(dessert, "A sweet finish under ₹150.");
+  add(dinner, `Let Genie pick a safe ${timeOfDay} dinner.`);
   const weatherLine = weather.available
     ? ` · ${weather.temp_c}°C, ${weather.condition}`
     : " · weather offline";
