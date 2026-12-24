@@ -1,0 +1,11 @@
+{
+  "name": "twiggy-genie-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Twiggy Genie: commerce API + MCP server (Streamable HTTP) sharing the same domain backend as the web app.",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "zod": "^3.25.76"
+  }
+}

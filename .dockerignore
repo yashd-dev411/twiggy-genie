@@ -1,0 +1,14 @@
+node_modules
+server/node_modules
+dist
+.git
+.github
+docs/screenshots
+server/data.json
+server/twiggy.db*
+server/data.json.*
+*.log
+test-results
+playwright-report
+.env
+.env.*
