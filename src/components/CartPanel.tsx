@@ -171,7 +171,7 @@ export default function CartPanel({
             </div>
             <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-cream/35">
               <ShieldCheck size={11} />
-              7 MCP tools connected · safety checks on every dish
+              8 MCP tools connected · safety checks on every dish
             </p>
           </div>
         </div>

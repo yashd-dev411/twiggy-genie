@@ -159,8 +159,13 @@
 }
 
 .grain > * {
-  position: relative;
   z-index: 1;
+}
+
+/* Keep decorative children (absolute/fixed) in their own positioning context;
+   forcing position: relative made them take space in the flex column. */
+.grain > :not(.absolute):not(.fixed) {
+  position: relative;
 }
 
 .grain-dark::after {
