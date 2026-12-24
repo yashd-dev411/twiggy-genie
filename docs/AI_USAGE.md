@@ -44,7 +44,7 @@ This log records how AI was used to build Twiggy Genie and what was verified by 
    no Desserts kitchen in those cities.
 2. **Decision:** Genie refuses clearly and never invents a dish or relaxes allergen or
    budget rules. The failures remain visible in `docs/EVAL_RESULTS.md` with the reason.
-   The same intent passes in the other four cities.
+   The same intent passes in Bengaluru (intent 13) and Delhi (intent 27); Chennai also has no dessert dishes in the supplied data.
 3. **What changed after testing:** confirmation IDs were made single-use and bound to
    user + cart version + total; another user's or a stale ID is rejected;
    oversized orders require a second explicit yes; injected restaurant descriptions are

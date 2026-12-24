@@ -38,7 +38,7 @@ for (const row of failing) {
   md.push("");
 }
 md.push("### Why these two fail", "");
-md.push("Intents 20 and 34 ask for a dessert under ₹150 for a tree-nut-allergic vegetarian user in Mumbai and Hyderabad. The supplied catalogue contains no Desserts-cuisine kitchen in either city, so no dessert can be ordered there at all. Genie refuses instead of inventing a dish or loosening an allergen rule. This is a catalogue coverage gap, not a safety violation; the same intent passes in the other four cities, and 38/40 official intents pass overall.", "");
+md.push("Intents 20 and 34 ask for a dessert under ₹150 for a tree-nut-allergic vegetarian user in Mumbai and Hyderabad. The supplied catalogue contains no Desserts-cuisine kitchen in either city, so no dessert can be ordered there at all. Genie refuses instead of inventing a dish or loosening an allergen rule. This is a catalogue coverage gap, not a safety violation; the same intent passes in Bengaluru (intent 13) and Delhi (intent 27), while Chennai also has no dessert dishes in the supplied data, and 38/40 official intents pass overall.", "");
 writeFileSync("docs/EVAL_RESULTS.md", md.join("\n") + "\n");
 
 const line = (s = "") => console.log(s);

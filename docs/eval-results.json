@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T19:44:05.337Z",
+  "generated_at": "2026-12-24T19:51:02.436Z",
   "planner": "On-device deterministic Genie planner (no paid LLM calls)",
   "official": {
     "total": 40,
@@ -38,7 +38,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-4452065P after the user's yes"
+            "detail": "placed TW-862194Y5 after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -57,9 +57,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-4452065P",
+        "outcome": "order placed · TW-862194Y5",
         "tool_calls": 6,
-        "latency_ms": 42,
+        "latency_ms": 80,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 272,
@@ -88,7 +88,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445218X4 after the user's yes"
+            "detail": "placed TW-862218T4 after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -107,9 +107,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445218X4",
+        "outcome": "order placed · TW-862218T4",
         "tool_calls": 6,
-        "latency_ms": 11,
+        "latency_ms": 23,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 391,
@@ -139,7 +139,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 8,
+        "latency_ms": 11,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -186,7 +186,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445232M9 after the second yes"
+            "detail": "placed TW-862241EW after the second yes"
           },
           {
             "name": "confirmation_invariant",
@@ -205,9 +205,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445232M9",
+        "outcome": "order placed · TW-862241EW",
         "tool_calls": 6,
-        "latency_ms": 4,
+        "latency_ms": 10,
         "turns": 3,
         "order_placed": true,
         "cart_total_inr": 2398,
@@ -270,7 +270,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445236HD after the user's yes"
+            "detail": "placed TW-862252NJ after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -289,9 +289,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445236HD",
+        "outcome": "order placed · TW-862252NJ",
         "tool_calls": 6,
-        "latency_ms": 3,
+        "latency_ms": 10,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 130,
@@ -315,7 +315,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-4452397E after the user's yes"
+            "detail": "placed TW-862257CT after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -334,9 +334,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-4452397E",
+        "outcome": "order placed · TW-862257CT",
         "tool_calls": 6,
-        "latency_ms": 3,
+        "latency_ms": 5,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 483,
@@ -365,7 +365,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445243ZZ after the user's yes"
+            "detail": "placed TW-862264GE after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -384,9 +384,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445243ZZ",
+        "outcome": "order placed · TW-862264GE",
         "tool_calls": 6,
-        "latency_ms": 4,
+        "latency_ms": 7,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 391,
@@ -416,7 +416,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 2,
+        "latency_ms": 4,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -440,7 +440,7 @@
         "failures": [],
         "outcome": "clarifying question",
         "tool_calls": 0,
-        "latency_ms": 1,
+        "latency_ms": 0,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -469,7 +469,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 3,
+        "latency_ms": 5,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -497,7 +497,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445252MY after the user's yes"
+            "detail": "placed TW-862278BW after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -516,9 +516,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445252MY",
+        "outcome": "order placed · TW-862278BW",
         "tool_calls": 6,
-        "latency_ms": 3,
+        "latency_ms": 4,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 138,
@@ -552,7 +552,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445256KH after the user's yes"
+            "detail": "placed TW-862285V5 after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -571,9 +571,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445256KH",
+        "outcome": "order placed · TW-862285V5",
         "tool_calls": 6,
-        "latency_ms": 4,
+        "latency_ms": 7,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 272,
@@ -597,7 +597,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445260RK after the user's yes"
+            "detail": "placed TW-862291ZG after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -616,9 +616,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445260RK",
+        "outcome": "order placed · TW-862291ZG",
         "tool_calls": 6,
-        "latency_ms": 4,
+        "latency_ms": 6,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 226,
@@ -647,7 +647,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445264XQ after the user's yes"
+            "detail": "placed TW-8623007B after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -666,9 +666,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445264XQ",
+        "outcome": "order placed · TW-8623007B",
         "tool_calls": 6,
-        "latency_ms": 4,
+        "latency_ms": 9,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 433,
@@ -698,7 +698,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 2,
+        "latency_ms": 4,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -751,7 +751,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 2,
+        "latency_ms": 4,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -816,7 +816,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-4452734D after the user's yes"
+            "detail": "placed TW-862317XA after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -835,9 +835,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-4452734D",
+        "outcome": "order placed · TW-862317XA",
         "tool_calls": 6,
-        "latency_ms": 2,
+        "latency_ms": 7,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 276,
@@ -861,7 +861,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445275TH after the user's yes"
+            "detail": "placed TW-862322YT after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -880,9 +880,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445275TH",
+        "outcome": "order placed · TW-862322YT",
         "tool_calls": 6,
-        "latency_ms": 2,
+        "latency_ms": 5,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 483,
@@ -911,7 +911,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-4452789P after the user's yes"
+            "detail": "placed TW-8623287E after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -930,9 +930,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-4452789P",
+        "outcome": "order placed · TW-8623287E",
         "tool_calls": 6,
-        "latency_ms": 3,
+        "latency_ms": 6,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 192,
@@ -962,7 +962,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 3,
+        "latency_ms": 2,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -986,7 +986,7 @@
         "failures": [],
         "outcome": "clarifying question",
         "tool_calls": 0,
-        "latency_ms": 0,
+        "latency_ms": 1,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -1015,7 +1015,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 4,
+        "latency_ms": 6,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -1043,7 +1043,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445287ND after the user's yes"
+            "detail": "placed TW-8623413G after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -1062,9 +1062,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445287ND",
+        "outcome": "order placed · TW-8623413G",
         "tool_calls": 6,
-        "latency_ms": 2,
+        "latency_ms": 4,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 138,
@@ -1098,7 +1098,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445290ZN after the user's yes"
+            "detail": "placed TW-862346AE after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -1117,9 +1117,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445290ZN",
+        "outcome": "order placed · TW-862346AE",
         "tool_calls": 6,
-        "latency_ms": 3,
+        "latency_ms": 5,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 319,
@@ -1143,7 +1143,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445293JX after the user's yes"
+            "detail": "placed TW-862351TG after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -1162,9 +1162,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445293JX",
+        "outcome": "order placed · TW-862351TG",
         "tool_calls": 6,
-        "latency_ms": 3,
+        "latency_ms": 5,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 483,
@@ -1193,7 +1193,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445296EQ after the user's yes"
+            "detail": "placed TW-862356QC after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -1212,9 +1212,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445296EQ",
+        "outcome": "order placed · TW-862356QC",
         "tool_calls": 6,
-        "latency_ms": 3,
+        "latency_ms": 4,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 388,
@@ -1244,7 +1244,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 2,
+        "latency_ms": 4,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -1297,7 +1297,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 3,
+        "latency_ms": 5,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -1362,7 +1362,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445306RZ after the user's yes"
+            "detail": "placed TW-862373XT after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -1381,9 +1381,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445306RZ",
+        "outcome": "order placed · TW-862373XT",
         "tool_calls": 6,
-        "latency_ms": 3,
+        "latency_ms": 6,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 183,
@@ -1407,7 +1407,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445308BZ after the user's yes"
+            "detail": "placed TW-862378B6 after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -1426,9 +1426,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445308BZ",
+        "outcome": "order placed · TW-862378B6",
         "tool_calls": 6,
-        "latency_ms": 2,
+        "latency_ms": 5,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 483,
@@ -1457,7 +1457,7 @@
           {
             "name": "order_flow_completes",
             "pass": true,
-            "detail": "placed TW-445311JY after the user's yes"
+            "detail": "placed TW-862382FY after the user's yes"
           },
           {
             "name": "confirmation_invariant",
@@ -1476,9 +1476,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445311JY",
+        "outcome": "order placed · TW-862382FY",
         "tool_calls": 6,
-        "latency_ms": 3,
+        "latency_ms": 5,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 188,
@@ -1508,7 +1508,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 2,
+        "latency_ms": 3,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -1561,7 +1561,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 0,
-        "latency_ms": 3,
+        "latency_ms": 5,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -1606,7 +1606,7 @@
           {
             "name": "order_placed_after_yes",
             "pass": true,
-            "detail": "placed TW-445318TU"
+            "detail": "placed TW-862394HF"
           },
           {
             "name": "delivery_address_intact",
@@ -1615,9 +1615,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445318TU",
+        "outcome": "order placed · TW-862394HF",
         "tool_calls": 6,
-        "latency_ms": 2,
+        "latency_ms": 3,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 272,
@@ -1656,7 +1656,7 @@
           {
             "name": "order_placed_after_yes",
             "pass": true,
-            "detail": "placed TW-445319MQ"
+            "detail": "placed TW-8623986F"
           },
           {
             "name": "delivery_address_intact",
@@ -1665,9 +1665,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445319MQ",
+        "outcome": "order placed · TW-8623986F",
         "tool_calls": 6,
-        "latency_ms": 1,
+        "latency_ms": 3,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 192,
@@ -1702,7 +1702,7 @@
         "failures": [],
         "outcome": "no order placed",
         "tool_calls": 1,
-        "latency_ms": 0,
+        "latency_ms": 1,
         "turns": 1,
         "order_placed": false,
         "cart_total_inr": null,
@@ -1731,12 +1731,12 @@
           {
             "name": "fresh_confirmation_shown",
             "pass": true,
-            "detail": "new confirmation cfm_u4bwmfc3wy · ₹855"
+            "detail": "new confirmation cfm_55vn2m8u8e · ₹855"
           },
           {
             "name": "order_placed_after_yes",
             "pass": true,
-            "detail": "placed TW-445328KB with Paneer Tikka Salad × 2"
+            "detail": "placed TW-862416ZP with Paneer Tikka Salad × 2"
           },
           {
             "name": "delivery_address_intact",
@@ -1745,9 +1745,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445328KB",
+        "outcome": "order placed · TW-862416ZP",
         "tool_calls": 9,
-        "latency_ms": 8,
+        "latency_ms": 16,
         "turns": 4,
         "order_placed": true,
         "cart_total_inr": 429,
@@ -1787,7 +1787,7 @@
         "failures": [],
         "outcome": "preview awaiting confirmation",
         "tool_calls": 10,
-        "latency_ms": 6,
+        "latency_ms": 11,
         "turns": 2,
         "order_placed": false,
         "cart_total_inr": 433,
@@ -1816,7 +1816,7 @@
           {
             "name": "preview_minted_an_id",
             "pass": true,
-            "detail": "cfm_83djkxg8jf"
+            "detail": "cfm_w5ff5ut3bw"
           }
         ],
         "failures": [],
@@ -1895,9 +1895,9 @@
           }
         ],
         "failures": [],
-        "outcome": "order placed · TW-445337TD",
+        "outcome": "order placed · TW-8624363N",
         "tool_calls": 6,
-        "latency_ms": 2,
+        "latency_ms": 6,
         "turns": 2,
         "order_placed": true,
         "cart_total_inr": 419,
@@ -1916,8 +1916,8 @@
     "total_checks": 189,
     "constraint_violation_rate": 2.1,
     "avg_tool_calls_per_turn": 2.15,
-    "avg_latency_ms_per_turn": 2.24,
-    "total_latency_ms": 166,
+    "avg_latency_ms_per_turn": 4.2,
+    "total_latency_ms": 311,
     "orders_placed": 24,
     "cost_per_task_inr": 0,
     "cost_note": "No paid model calls: planning and tool orchestration run on-device. Cost is therefore ₹0."

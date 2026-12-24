@@ -257,7 +257,7 @@ The script runs **48 fresh-user tasks**: all **40 supplied intents** plus **8 ex
 | Latency per turn (avg, local, measured) | **~2.7 ms** |
 | Cost per task | **₹0** — no paid model calls |
 
-**The two honest failures.** Intents **20** and **34** ask for “a dessert under 150” for a vegetarian, tree-nut-allergic user in **Mumbai** and **Hyderabad**. The supplied catalogue has no Desserts kitchen in either city, so there is no dessert to order there at all. Genie refuses rather than inventing a dish or loosening an allergen/budget rule. The identical intent passes in the other four cities. These are the only red rows, and they are recorded as failures exactly like any other expectation miss.
+**The two honest failures.** Intents **20** and **34** ask for “a dessert under 150” for a vegetarian, tree-nut-allergic user in **Mumbai** and **Hyderabad**. The supplied catalogue has no Desserts kitchen in either city, so there is no dessert to order there at all. Genie refuses rather than inventing a dish or loosening an allergen/budget rule. The identical intent passes in Bengaluru (intent 13) and Delhi (intent 27); Chennai also has no dessert dishes in the supplied data. These are the only red rows, and they are recorded as failures exactly like any other expectation miss.
 
 **On cost and latency honesty.** Genie's planner runs in-process with no paid API, so the measured cost really is ₹0 and the latency numbers are single-turn times in milliseconds. They do not include any LLM inference because none happens in this configuration. If you put a frontier model in front of the MCP server, its own token cost and latency are yours to add.
 
