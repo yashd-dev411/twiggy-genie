@@ -1,8 +1,7 @@
 import { ChevronRight, Minus, Plus, ShieldCheck, Sparkles, Trash2, X } from "lucide-react";
 import { DIET_LABEL, MAX_QTY, baseDishName, etaCopy, inr } from "@/core/catalog";
 import { runtime, useRuntime } from "@/lib";
-import { CATEGORY_IMAGE, HERO_IMAGES } from "@/ui/food";
-import { categoryForCuisine } from "@/ui/format";
+import { HERO_IMAGES, restaurantImage, restaurantImageFallback } from "@/ui/food";
 import { VegMark } from "@/components/Frame";
 
 function budgetChips(diet: string, allergens: string[], budget: number): string[] {
@@ -182,7 +181,14 @@ export default function CartPanel({
               <div className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-white/[0.055] p-3">
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[17px] bg-moss-2">
                   <img
-                    src={CATEGORY_IMAGE[categoryForCuisine(cart.restaurant.cuisine)]}
+                    src={restaurantImage(cart.restaurant.id, cart.restaurant.cuisine)}
+                    onError={(event) => {
+                      const img = event.currentTarget;
+                      if (img.dataset.fallback !== "1") {
+                        img.dataset.fallback = "1";
+                        img.src = restaurantImageFallback(cart.restaurant!.cuisine);
+                      }
+                    }}
                     alt=""
                     className="h-full w-full object-cover"
                   />

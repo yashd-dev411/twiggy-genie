@@ -33,7 +33,7 @@ npm --prefix server install
 # configuration (all defaults work locally)
 cp .env.example .env
 
-# production build of the single-file web app
+# production build (dist/index.html; restaurant covers copied to dist/food/)
 npm run build
 
 # web app + REST API + MCP server + SQLite on one port
@@ -88,7 +88,7 @@ The documented demo account is created on first boot. Session and evaluation tok
 ```bash
 npm install && npm --prefix server install
 cp .env.example .env            # optional; defaults work
-npm run build                   # dist/index.html (single-file app)
+npm run build                   # dist/index.html + dist/food/restaurants photos
 npx tsx server/index.ts         # http://localhost:8787  (web + REST + MCP)
 ```
 
@@ -280,7 +280,9 @@ src/
   components/       GenieStage, CartPanel, Discover, Orders, Modals, GroupModal, AuthScreen, Frame (design system pieces)
   ui/               food photo map, formatting helpers
   data/             the supplied restaurants.json / dishes.json (seed), intents.json, eval baseline
-  assets/food/      bundled food photography (inlined into the single-file build)
+  assets/food/      bundled category food photography (inlined into the single-file build)
+public/
+  food/restaurants/ 120 unique restaurant cover photos (served from /food/restaurants/, copied to dist/food on build)
 server/
   index.ts          HTTP server: /api/* + /mcp + /api/events (SSE) + context/groups + serves dist/
   mcp.ts            8 MCP tools with zod input + output schemas
@@ -301,7 +303,7 @@ docs/
 .env.example        documented configuration with local defaults
 ```
 
-The dataset JSON (120 restaurants, 3,000 dishes, 40 intents) is used directly and **IDs are preserved** (`R001`…`R120`, `D0001`…`D3000`). Food photography is from Pexels — credits are in `src/ui/food.ts` and at the end of this file.
+The dataset JSON (120 restaurants, 3,000 dishes, 40 intents) is used directly and **IDs are preserved** (`R001`…`R120`, `D0001`…`D3000`). Dish and category photography is from Pexels — credits are in `src/ui/food.ts` and at the end of this file. Every restaurant also has its own cover photo in `public/food/restaurants/` (120 unique images, one per kitchen); see [`docs/IMAGE_CREDITS.md`](docs/IMAGE_CREDITS.md).
 
 ---
 
@@ -330,7 +332,7 @@ The server smoke test covers: token minting/validation, 8 tools with schemas, se
 
 ## Deployment
 
-A `Dockerfile` is included (Node 22 slim). It builds the single-file web app and runs one Node process that serves the app, `/api/*` and `/mcp` with SQLite on a persistent volume.
+A `Dockerfile` is included (Node 22 slim). It builds the web app and runs one Node process that serves the app, the restaurant cover photos (`/food/restaurants/`), `/api/*` and `/mcp` with SQLite on a persistent volume.
 
 ```bash
 docker build -t twiggy-genie .
@@ -406,6 +408,7 @@ See [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md) for requirement-by-requir
 
 - **Dataset:** the supplied Twiggy Genie dataset (`restaurants.json`, `dishes.json`, `intents.json`) — 120 kitchens, 3,000 dishes, 40 intents; seed data is used unmodified, including the deliberately injected restaurant descriptions.
 - **Food photography:** Pexels, bundled under `src/assets/food/` — Pure Punjabi, Jack Baghel, Alberta Studios / Harish .P, Nano Erdozain, Swapnali Khaire, Novkov Visuals, Dino Uniyal, Ganshyam Ramchandanni, Aditya Mara, Chait Goli. Images are illustrative category photography, not photographs of the dataset's named dishes.
+- **Restaurant cover photos:** 120 unique images in `public/food/restaurants/` — AI-generated food photography created for this project (one original category image per cuisine plus generated dish tiles), so each kitchen has a distinct cover. No third-party stock photos or attribution requirements; details in [`docs/IMAGE_CREDITS.md`](docs/IMAGE_CREDITS.md).
 - **Fonts:** Fraunces and DM Sans (variable, via Fontsource, SIL OFL).
 - **Icons:** Lucide (ISC).
 - **MCP:** `@modelcontextprotocol/sdk` (MIT); schema validation with Zod (MIT).

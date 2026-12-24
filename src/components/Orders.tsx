@@ -3,8 +3,8 @@ import { ChevronRight, Clock, MapPin, ReceiptText, RotateCcw, ShieldCheck } from
 import { categoryForDish, etaCopy, getDish, inr } from "@/core/catalog";
 import type { Order, OrderStatus } from "@/core/types";
 import { runtime, useRuntime } from "@/lib";
-import { CATEGORY_IMAGE } from "@/ui/food";
-import { categoryForCuisine, clockTime, dateTimeLabel, ORDER_STEPS, statusLabel, statusTone, stepIndexFor } from "@/ui/format";
+import { CATEGORY_IMAGE, restaurantImage } from "@/ui/food";
+import { clockTime, dateTimeLabel, ORDER_STEPS, statusLabel, statusTone, stepIndexFor } from "@/ui/format";
 import { VegMark } from "@/components/Frame";
 
 function isCancelable(status: OrderStatus): boolean {
@@ -127,7 +127,7 @@ export function OrderTracker({
 
   if (compact) {
     const firstDish = order.items[0] ? getDish(order.items[0].dish_id) : undefined;
-    const image = CATEGORY_IMAGE[categoryForCuisine(order.cuisine)];
+    const image = restaurantImage(order.restaurant_id, order.cuisine);
     return (
       <section className="overflow-hidden rounded-[24px] border border-ink/[0.1] bg-cream shadow-[0_1px_0_rgba(255,255,255,.7)_inset,0_18px_36px_-28px_rgba(22,36,28,.4)]" aria-label={`Order ${order.id}`}>
         <div className="flex items-start gap-3 px-4 pb-3 pt-4 sm:px-5">
@@ -350,7 +350,7 @@ function OrdersView() {
 
           <div className="mt-8 space-y-3.5">
             {orders.map((order) => {
-              const image = CATEGORY_IMAGE[categoryForCuisine(order.cuisine)];
+              const image = restaurantImage(order.restaurant_id, order.cuisine);
               const terminal = order.status === "DELIVERED" || order.status === "CANCELLED";
               return (
                 <article

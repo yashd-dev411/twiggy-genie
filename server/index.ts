@@ -1054,6 +1054,21 @@ const server = createServer((req, res) => {
           res.end();
           return;
         }
+        // Restaurant cover photos built into dist/food (unique per kitchen).
+        const photoMatch = /^\/food\/(restaurants\/[a-z0-9-]+\.jpg)$/.exec(path);
+        if (photoMatch) {
+          const file = resolve(process.cwd(), "dist", "food", photoMatch[1]);
+          if (existsSync(file)) {
+            res.writeHead(200, {
+              "Content-Type": "image/jpeg",
+              "Cache-Control": "public, max-age=31536000, immutable",
+            });
+            res.end(readFileSync(file));
+            return;
+          }
+          sendJson(res, 404, { error: { code: "NOT_FOUND", message: "Photo not found." } });
+          return;
+        }
         if (indexHtml) {
           res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
           res.end(indexHtml);

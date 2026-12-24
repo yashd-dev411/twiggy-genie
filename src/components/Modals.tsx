@@ -30,8 +30,8 @@ import {
 } from "@/core/catalog";
 import type { Allergen, City, Diet } from "@/core/types";
 import { runtime, useRuntime } from "@/lib";
-import { CATEGORY_IMAGE } from "@/ui/food";
-import { categoryForCuisine, generatedLabel } from "@/ui/format";
+import { CATEGORY_IMAGE, restaurantImage, restaurantImageFallback } from "@/ui/food";
+import { generatedLabel } from "@/ui/format";
 import { OrderTracker } from "@/components/Orders";
 import { VegMark } from "@/components/Frame";
 import { runAllEvals } from "@/core/evals";
@@ -455,7 +455,8 @@ function DishMenuInner({ restaurantId }: { restaurantId: string }) {
   });
   const allowedCount = menu.filter((item) => item.issues.ok).length;
   const visible = fitOnly ? menu.filter((item) => item.issues.ok) : menu;
-  const cover = CATEGORY_IMAGE[categoryForCuisine(restaurant.cuisine)];
+  const cover = restaurantImage(restaurant.id, restaurant.cuisine);
+  const coverFallback = restaurantImageFallback(restaurant.cuisine);
   const canOrder = restaurant.is_open;
 
   function addDish(dishId: string) {
@@ -473,7 +474,18 @@ function DishMenuInner({ restaurantId }: { restaurantId: string }) {
     >
       <div className="flex max-h-[calc(100dvh-24px)] min-h-0 flex-col overflow-hidden rounded-[30px] border border-white/10 bg-cream shadow-float">
         <div className="relative h-[150px] shrink-0 overflow-hidden bg-paper-deep sm:h-[184px]">
-          <img src={cover} alt="" className="h-full w-full object-cover" />
+          <img
+            src={cover}
+            alt=""
+            onError={(event) => {
+              const img = event.currentTarget;
+              if (img.dataset.fallback !== "1") {
+                img.dataset.fallback = "1";
+                img.src = coverFallback;
+              }
+            }}
+            className="h-full w-full object-cover"
+          />
           <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,36,27,.94)_0%,rgba(18,36,27,.72)_48%,rgba(18,36,27,.2)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-cream sm:p-7">
             <div className="min-w-0">

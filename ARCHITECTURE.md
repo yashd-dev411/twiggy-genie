@@ -6,7 +6,7 @@ This document explains how the three pieces fit together, where safety is enforc
 
 ```mermaid
 flowchart LR
-  subgraph Browser["Genie web app (React + Vite, single-file build)"]
+  subgraph Browser["Genie web app (React + Vite, single-file HTML + cover photos)"]
     UI["Chat / cart / discover / orders UI"]
     RT["runtime.ts<br/>server/local mode · auth · streaming · SSE · ticker"]
     RB["remote.ts<br/>RemoteBackend: sync /mcp tools/call + REST"]
