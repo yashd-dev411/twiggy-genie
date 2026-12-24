@@ -191,6 +191,12 @@ const m = await newPage(mobile, "mobile");
 await m.goto(BASE, { waitUntil: "networkidle" });
 await m.locator("#genie-composer").waitFor({ timeout: 30000 });
 await m.waitForTimeout(500);
+// A server-backed demo account can already have chat history from the desktop pass.
+const mobileNewChat = m.getByRole("button", { name: "New chat" });
+if ((await count(mobileNewChat)) > 0) {
+  await mobileNewChat.click();
+}
+await m.getByText("Say the word.").first().waitFor({ timeout: 8000 });
 ok(await m.getByText("Say the word.").first().isVisible(), "mobile landing headline is visible");
 ok(await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "no horizontal overflow on mobile");
 ok((await count(m.locator(".mobile-tabbar"))) === 1, "mobile tab bar is present");
