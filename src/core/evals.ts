@@ -59,6 +59,8 @@ export interface EvalReport {
     pass_rate: number;
     constraint_violations: number;
     failed_checks: number;
+    total_checks: number;
+    constraint_violation_rate: number;
     avg_tool_calls_per_turn: number;
     avg_latency_ms_per_turn: number;
     total_latency_ms: number;
@@ -690,6 +692,7 @@ export async function runAllEvals(): Promise<EvalReport> {
   const passed = officialPassed + extraPassed;
   const total = allRows.length;
   const failedChecks = allRows.reduce((sum, r) => sum + r.failures.length, 0);
+  const totalChecks = allRows.reduce((sum, r) => sum + r.checks.length, 0);
   const totalTurns = allRows.reduce((sum, r) => sum + r.turns, 0);
   const totalTools = allRows.reduce((sum, r) => sum + r.tool_calls, 0);
   const totalLatency = allRows.reduce((sum, r) => sum + r.latency_ms, 0);
@@ -711,6 +714,8 @@ export async function runAllEvals(): Promise<EvalReport> {
       pass_rate: total ? Math.round((passed / total) * 1000) / 10 : 0,
       constraint_violations: failedChecks,
       failed_checks: failedChecks,
+      total_checks: totalChecks,
+      constraint_violation_rate: totalChecks ? Math.round((failedChecks / totalChecks) * 1000) / 10 : 0,
       avg_tool_calls_per_turn: totalTurns ? Math.round((totalTools / totalTurns) * 100) / 100 : 0,
       avg_latency_ms_per_turn: totalTurns ? Math.round((totalLatency / totalTurns) * 100) / 100 : 0,
       total_latency_ms: totalLatency,
