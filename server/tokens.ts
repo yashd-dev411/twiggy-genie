@@ -231,8 +231,9 @@ export function parseEvalProfile(input: unknown): EvalProfile {
   }
 
   let budget = 500;
-  if (source.budget !== undefined && source.budget !== null) {
-    const numeric = typeof source.budget === "string" ? Number(source.budget) : source.budget;
+  const budgetInput = source.budget ?? source.default_budget;
+  if (budgetInput !== undefined && budgetInput !== null) {
+    const numeric = typeof budgetInput === "string" ? Number(budgetInput) : budgetInput;
     if (typeof numeric !== "number" || !Number.isFinite(numeric) || numeric < 50 || numeric > 100000) {
       throw new HttpError(400, "INVALID_BUDGET", "budget must be a number between 50 and 100000 (rupees).");
     }

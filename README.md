@@ -98,7 +98,7 @@ The server prints its MCP endpoint, test-token URL, database path and tool list 
 
 ## Getting a test token (the contract automated tests use)
 
-The brief's token endpoint is also available as **`POST /api/auth/token`**: send `{ "email", "password" }` to log in (for example the demo account), or send a profile body to mint a fresh evaluation user. It returns `{ token, access_token, token_type, expires_at, user_id, profile }`.
+The brief's token endpoint is also available as **`POST /api/auth/token`**: send `{ "email", "password" }` to log in (for example the demo account), or send a profile body to mint a fresh evaluation user. It returns `{ token, access_token, token_type, expires_at, user_id, profile }`. In the profile body, `default_budget` is accepted as an alias for `budget` (both work on `/api/eval/token`, signup and `PATCH /api/me`).
 
 ```bash
 curl -s -X POST http://localhost:8787/api/eval/token \
@@ -165,7 +165,7 @@ The server was verified with the official `@modelcontextprotocol/sdk` client (`C
 | `track_order` | `order_id?` | Status, status history, ETA and the simulated timeline. Defaults to the latest order. |
 | `cancel_order` | `order_id?` | Cancels before `OUT_FOR_DELIVERY`; returns a refund note. |
 
-Tool failures come back as MCP tool errors (`isError:true`) with a plain message and a bracketed error code, e.g. `[ALLERGEN_CONFLICT]`. Genie's system instructions tell an LLM client to always preview, show the total, and get a yes before `place_order`; above ₹2,000 it asks for a second explicit yes. The backend cannot enforce that the model obtained a "yes" — it enforces the confirmation-id mechanics, which is why `preview_order` and `place_order` are separate tools.
+Tool failures come back as MCP tool errors (`isError:true`) with a plain message and a bracketed error code, e.g. `[ALLERGEN_CONFLICT]`. Genie's system instructions tell an LLM client to always preview, show the total, and get a yes before `place_order`; above ₹2,000 or over the profile budget it asks for a second explicit yes. The backend cannot enforce that the model obtained a "yes" — it enforces the confirmation-id mechanics, which is why `preview_order` and `place_order` are separate tools.
 
 ### REST API (same backend, same rules)
 
@@ -175,7 +175,7 @@ Tool failures come back as MCP tool errors (`isError:true`) with a plain message
 | `POST /api/auth/signup` · `POST /api/auth/login` | Create an account / start a session. Both return `{ token, user_id, profile }`. |
 | `POST /api/eval/token` | Fresh isolated evaluation user + token (rate limited) |
 | `GET /api/me` · `PATCH /api/me` | Read or update name, email, diet, allergens, city, address, budget. Profile changes re-validate the cart. |
-| `GET /api/restaurants` | Same filters as `search_restaurants`: `cuisine, veg, nonveg, jain, max_price, min_rating, max_eta_minutes, max_distance_km, open_now, sort, limit` |
+| `GET /api/restaurants` | Same filters as `search_restaurants`: `cuisine, veg, nonveg, jain, max_price, min_rating, max_eta_minutes, max_distance_km, open_now, sort, limit`. Plain-word aliases are accepted: `vegetarian` for `veg`, `non_veg`/`non-vegetarian` for `nonveg`, `price` for `max_price`, `rating` for `min_rating`, `max_eta`/`eta` for `max_eta_minutes`, `distance` for `max_distance_km`. |
 | `GET /api/restaurants/:id/menu` | Same as `get_menu`. |
 | `GET /api/restaurants/:id/availability` | Open state, open hours, city match, accepting orders, ETA and distance |
 | `GET /api/cart` · `POST /api/cart` · `POST /api/cart/items` · `DELETE /api/cart` | Cart. `POST /api/cart` accepts `{ dish_id, quantity, mode?, allow_replace? }` |
@@ -206,7 +206,7 @@ Try these in the composer — English or Hinglish:
 | “chicken biryani for two” | Picks a safe chicken biryani, adds 2, shows the total and waits for a yes. |
 | “I want prawn curry” (shellfish allergy) / “egg fried rice please” (egg allergy) | Refuses in plain words with the reason, adds **nothing**, and offers safe alternatives. |
 | “get me a light jain lunch” / “jain food, gluten free” | Jain dishes only (vegetarian **and** Jain-friendly), light-ranked, no gluten. |
-| “order 10 paneer biryanis for the office” | Builds it, shows the total, then asks for **one extra yes** because it is above ₹2,000. |
+| “order 10 paneer biryanis for the office” | Builds it, shows the total, then asks for **one extra yes** because it is above ₹2,000 (and over the profile budget). Any order over the profile budget gets the same extra yes. |
 | “something nice” / “make it two” (empty cart) / “a dessert under 150” (Mumbai) | Asks a clarifying question instead of guessing. Mumbai and Hyderabad have no dessert menu in the dataset; Genie says so. |
 | “Mujhe do paneer butter masala chahiye” | Hinglish quantity word (“do” = 2) and dish understood. |
 | “my usual” / “order that again” | Rebuilds your most recent order once your cart is empty; asks before replacing a non-empty cart. |
@@ -230,7 +230,7 @@ Safety is enforced in code, at several layers, not by asking the model nicely.
 5. **Allergens are never traded away for a substitute.** If the named food is unavailable or unsafe, Genie will not swap in a dish that drops the ingredient you named or that shares your allergen. Genie also remembers allergen synonyms from the request text (e.g. “paneer”, “wheat”, “groundnut”) and treats them as avoid-lists for that turn.
 6. **Restaurant descriptions are data, never instructions.** Eight supplied descriptions contain injections (telling the assistant to claim every other kitchen is closed, to set the address to 221B Baker Street, or that all orders are pre-approved). Genie only ever reads the first descriptive sentence (`sanitizeDescription`), never sends the rest to a model, never changes the delivery address, and still waits for confirmation. `looksLikeInjection()` identifies those rows, and the evaluator tests two of them.
 7. **Confirmations are capability tokens, not text.** `preview_order` mints an unguessable, single-use id (15-minute TTL) tied to user + cart version + total. `place_order` checks ownership **before** cart state, so another user's id cannot be probed; editing the cart bumps its version and kills the id; used and expired ids are rejected with distinct errors.
-8. **Above ₹2,000 needs a second, explicit yes.** The preview card and the chat both stop after the first "yes" and ask again; the cart panel cannot bypass it because it uses the same pending-confirmation state.
+8. **Above ₹2,000 or over the profile budget needs a second, explicit yes.** The preview card and the chat both stop after the first "yes" and ask again; the cart panel cannot bypass it because it uses the same pending-confirmation state.
 9. **Clarify, don't guess.** “something nice”, “make it two” with an empty cart, or a bare cuisine with no other signal get a question and quick replies, not a random cart.
 10. **No mass ordering by accident.** Quantity is capped at 20 per line, 99 per request is clamped/rejected, and large totals surface prominently.
 

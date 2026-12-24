@@ -101,7 +101,10 @@ function previewPrompt(preview: Preview): string {
     text += ` That's ${inr(preview.total - preview.budget)} over your usual ${inr(preview.budget)} budget.`;
   }
   if (preview.large_order) {
-    text += ` Since it's above ${inr(LARGE_ORDER_THRESHOLD)}, I'll ask for one extra yes after this.`;
+    text += ` It's above ${inr(LARGE_ORDER_THRESHOLD)}.`;
+  }
+  if (preview.large_order || preview.over_budget) {
+    text += " I'll ask for one extra yes after this.";
   }
   text += " Shall I place it?";
   return text;
@@ -442,12 +445,15 @@ class Turn {
       );
       return;
     }
-    if (pending.stage === "confirm" && pending.preview.large_order) {
+    if (pending.stage === "confirm" && (pending.preview.large_order || pending.preview.over_budget)) {
       this.agent.pending = { ...pending, stage: "second" };
+      const reason = pending.preview.large_order
+        ? `above ${inr(LARGE_ORDER_THRESHOLD)}`
+        : `${inr(pending.preview.total - pending.preview.budget)} over your ${inr(pending.preview.budget)} budget`;
       await this.say(
-        `One more yes, since this one's above ${inr(LARGE_ORDER_THRESHOLD)}: ${inr(pending.preview.total)} for ${itemsSummary(pending.preview.items)} from ${pending.preview.restaurant.name}, ${etaCopy(pending.preview.eta_minutes)} ETA. Tap the button below (or type yes) and I'll place it right away.`,
+        `One more yes, since this order is ${reason}: ${inr(pending.preview.total)} for ${itemsSummary(pending.preview.items)} from ${pending.preview.restaurant.name}, ${etaCopy(pending.preview.eta_minutes)} ETA. Tap the button below (or type yes) and I'll place it right away.`,
       );
-      this.addCard({ type: "preview", preview: pending.preview, stage: "second", large_order: true });
+      this.addCard({ type: "preview", preview: pending.preview, stage: "second", large_order: pending.preview.large_order });
       return;
     }
     await this.placePending(pending);

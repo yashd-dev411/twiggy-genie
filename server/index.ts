@@ -288,7 +288,7 @@ async function handleAuthSignup(req: IncomingMessage, res: ServerResponse): Prom
     diet: body.diet,
     allergens: body.allergens,
     city: body.city,
-    budget: body.budget,
+    budget: body.budget ?? body.default_budget,
     address: body.address,
   });
   const name = typeof body.name === "string" && body.name.trim() ? body.name.trim().slice(0, 80) : "Twiggy user";
@@ -698,7 +698,7 @@ async function handlePatchMe(req: IncomingMessage, res: ServerResponse): Promise
     diet: body.diet ?? user.diet,
     allergens: body.allergens ?? user.allergens,
     city: body.city ?? user.city,
-    budget: body.budget ?? user.budget,
+    budget: body.budget ?? body.default_budget ?? user.budget,
     address: body.address,
   });
   const result = backend.updateProfile(userId, {
@@ -732,6 +732,24 @@ function queryBoolean(url: URL, key: string): boolean | undefined {
   if (["true", "1", "yes"].includes(raw.toLowerCase())) return true;
   if (["false", "0", "no"].includes(raw.toLowerCase())) return false;
   throw new HttpError(400, "BAD_QUERY", `${key} must be true or false.`);
+}
+
+/** First non-empty alias of a numeric filter (e.g. max_price / price). */
+function queryNumberAny(url: URL, keys: string[]): number | undefined {
+  for (const key of keys) {
+    const value = queryNumber(url, key);
+    if (value !== undefined) return value;
+  }
+  return undefined;
+}
+
+/** First non-empty alias of a boolean filter (e.g. veg / vegetarian). */
+function queryBooleanAny(url: URL, keys: string[]): boolean | undefined {
+  for (const key of keys) {
+    const value = queryBoolean(url, key);
+    if (value !== undefined) return value;
+  }
+  return undefined;
 }
 
 async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> {
@@ -843,13 +861,13 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
       city: (url.searchParams.get("city") as City | null) ?? undefined,
       query: url.searchParams.get("query") ?? undefined,
       cuisine: url.searchParams.get("cuisine") ?? undefined,
-      veg: queryBoolean(url, "veg"),
-      nonveg: queryBoolean(url, "nonveg"),
+      veg: queryBooleanAny(url, ["veg", "vegetarian", "veg_only"]),
+      nonveg: queryBooleanAny(url, ["nonveg", "non_veg", "non-vegetarian", "nonvegetarian"]),
       jain: queryBoolean(url, "jain"),
-      max_price: queryNumber(url, "max_price"),
-      min_rating: queryNumber(url, "min_rating"),
-      max_eta_minutes: queryNumber(url, "max_eta_minutes"),
-      max_distance_km: queryNumber(url, "max_distance_km"),
+      max_price: queryNumberAny(url, ["max_price", "price", "maxPrice"]),
+      min_rating: queryNumberAny(url, ["min_rating", "rating", "minRating"]),
+      max_eta_minutes: queryNumberAny(url, ["max_eta_minutes", "max_eta", "eta", "maxEta"]),
+      max_distance_km: queryNumberAny(url, ["max_distance_km", "max_distance", "distance", "maxDistance"]),
       open_now: queryBoolean(url, "open_now"),
       sort: sort === "rating" || sort === "eta" || sort === "price" ? sort : undefined,
       limit: queryNumber(url, "limit"),
