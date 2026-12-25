@@ -348,15 +348,6 @@ docker run -p 8787:8787 -v twiggy-data:/data -e CORS_ORIGIN=https://your-domain.
 - Without Docker: `npm ci && npm run build`, install server deps (`npm --prefix server ci`), start `npx tsx server/index.ts` with `TWIGGY_DB_FILE` on a persistent disk. Make sure `dist/index.html` is present in the working directory. Requires Node 22.5+ for built-in SQLite.
 - A public GitHub repository is required for submission. This workspace is initialized as a git repository with a commit on `main`; to publish it under your account:
 
-  ```bash
-  gh repo create twiggy-genie --public --source=. --remote=origin --push
-  # or: create an empty public repo in the GitHub UI, then
-  git remote add origin https://github.com/<you>/twiggy-genie.git
-  git push -u origin main
-  ```
-
-- Optional: add the deployed URL and MCP endpoint near the top of this README so reviewers can reach them.
-
 ---
 
 ## Bonus and good-to-have features
@@ -412,5 +403,3 @@ See [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md) for requirement-by-requir
 - **Fonts:** Fraunces and DM Sans (variable, via Fontsource, SIL OFL).
 - **Icons:** Lucide (ISC).
 - **MCP:** `@modelcontextprotocol/sdk` (MIT); schema validation with Zod (MIT).
-
-No license file is bundled; add one before republishing this code for others to reuse.
