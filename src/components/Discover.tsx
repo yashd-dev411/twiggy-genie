@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronRight, Compass, Search, Star } from "lucide-react";
-import { CUISINES, RESTAURANTS, etaCopy, restaurantEtaMinutes } from "@/core/catalog";
+import { CUISINES, RESTAURANTS, etaCopy, haversineKm, menuFor, restaurantEtaMinutes } from "@/core/catalog";
 import type { Restaurant } from "@/core/types";
 import { runtime, useRuntime } from "@/lib";
 import { restaurantImage, restaurantImageFallback } from "@/ui/food";
@@ -12,33 +12,91 @@ const PRICE_COPY: Record<number, string> = {
   4: "Special occasion",
 };
 
+const RATING_OPTIONS = [
+  { label: "Any rating", value: 0 },
+  { label: "4.0+", value: 4 },
+  { label: "4.3+", value: 4.3 },
+  { label: "4.5+", value: 4.5 },
+];
+
+const PRICE_OPTIONS = [
+  { label: "Any price", value: 0 },
+  { label: "Under ₹200", value: 200 },
+  { label: "Under ₹350", value: 350 },
+  { label: "Under ₹500", value: 500 },
+];
+
+const ETA_OPTIONS = [
+  { label: "Any ETA", value: 0 },
+  { label: "Under 30 min", value: 30 },
+  { label: "Under 45 min", value: 45 },
+  { label: "Under 60 min", value: 60 },
+];
+
+const DISTANCE_OPTIONS = [
+  { label: "Any distance", value: 0 },
+  { label: "Within 3 km", value: 3 },
+  { label: "Within 5 km", value: 5 },
+  { label: "Within 10 km", value: 10 },
+];
+
 export default function Discover() {
   const state = useRuntime();
   const user = state.user;
   const [query, setQuery] = useState("");
   const [cuisine, setCuisine] = useState("All");
   const [openOnly, setOpenOnly] = useState(false);
+  const [vegOnly, setVegOnly] = useState(false);
+  const [jainOnly, setJainOnly] = useState(false);
+  const [minRating, setMinRating] = useState(0);
+  const [maxPrice, setMaxPrice] = useState(0);
+  const [maxEta, setMaxEta] = useState(0);
+  const [maxDistance, setMaxDistance] = useState(0);
 
   if (!user) return null;
 
   const needle = query.trim().toLowerCase();
-  const visible: Restaurant[] = RESTAURANTS.filter((restaurant) => {
-    if (restaurant.city !== user.city) return false;
-    if (cuisine !== "All" && restaurant.cuisine !== cuisine) return false;
-    if (openOnly && !restaurant.is_open) return false;
-    if (!needle) return true;
-    return `${restaurant.name} ${restaurant.cuisine} ${restaurant.description}`.toLowerCase().includes(needle);
-  }).sort(
-    (a, b) => Number(b.is_open) - Number(a.is_open) || b.rating - a.rating || a.name.localeCompare(b.name),
-  );
-  const openCount = RESTAURANTS.filter((restaurant) => restaurant.city === user.city && restaurant.is_open).length;
-  const cityCount = RESTAURANTS.filter((restaurant) => restaurant.city === user.city).length;
-  const filtersActive = query.trim() !== "" || cuisine !== "All" || openOnly;
+  const cityRestaurants = RESTAURANTS.filter((restaurant) => restaurant.city === user.city);
+  const visible: Restaurant[] = cityRestaurants
+    .filter((restaurant) => {
+      if (cuisine !== "All" && restaurant.cuisine !== cuisine) return false;
+      if (openOnly && !restaurant.is_open) return false;
+      if (minRating > 0 && restaurant.rating < minRating) return false;
+      const menu = menuFor(restaurant.id);
+      if (vegOnly && !menu.some((dish) => dish.veg_type === "veg")) return false;
+      if (jainOnly && !menu.some((dish) => dish.veg_type === "veg" && dish.jain_friendly)) return false;
+      if (maxPrice > 0 && !menu.some((dish) => dish.price <= maxPrice)) return false;
+      if (maxEta > 0 && restaurantEtaMinutes(restaurant, user.address) > maxEta) return false;
+      if (maxDistance > 0 && haversineKm(user.address, restaurant) > maxDistance) return false;
+      if (!needle) return true;
+      return `${restaurant.name} ${restaurant.cuisine} ${restaurant.description}`.toLowerCase().includes(needle);
+    })
+    .sort(
+      (a, b) => Number(b.is_open) - Number(a.is_open) || b.rating - a.rating || a.name.localeCompare(b.name),
+    );
+  const openCount = cityRestaurants.filter((restaurant) => restaurant.is_open).length;
+  const cityCount = cityRestaurants.length;
+  const filtersActive =
+    query.trim() !== "" ||
+    cuisine !== "All" ||
+    openOnly ||
+    vegOnly ||
+    jainOnly ||
+    minRating > 0 ||
+    maxPrice > 0 ||
+    maxEta > 0 ||
+    maxDistance > 0;
 
   function resetFilters() {
     setQuery("");
     setCuisine("All");
     setOpenOnly(false);
+    setVegOnly(false);
+    setJainOnly(false);
+    setMinRating(0);
+    setMaxPrice(0);
+    setMaxEta(0);
+    setMaxDistance(0);
   }
 
   return (
@@ -96,6 +154,97 @@ export default function Discover() {
                 <span className={`h-2 w-2 rounded-full ${openOnly ? "bg-sun" : "bg-[#3f8f5f]"}`} />
                 Open now
               </button>
+            </div>
+
+            <div className="flex flex-col gap-2.5 rounded-[22px] border border-line bg-white/40 p-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setVegOnly((value) => !value)}
+                  aria-pressed={vegOnly}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[11.5px] font-semibold transition-colors ${
+                    vegOnly ? "border-ink bg-ink text-cream" : "border-ink/[0.09] bg-white/55 text-ink/65 hover:bg-white"
+                  }`}
+                >
+                  <span className="grid h-3.5 w-3.5 place-items-center rounded-[3px] border border-current">
+                    <span className={`h-1.5 w-1.5 rounded-full ${vegOnly ? "bg-cream" : "bg-[#2f7d4f]"}`} />
+                  </span>
+                  Veg options
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setJainOnly((value) => !value)}
+                  aria-pressed={jainOnly}
+                  className={`rounded-full border px-3 py-2 text-[11.5px] font-semibold transition-colors ${
+                    jainOnly ? "border-ink bg-ink text-cream" : "border-ink/[0.09] bg-white/55 text-ink/65 hover:bg-white"
+                  }`}
+                >
+                  Jain-friendly
+                </button>
+              </div>
+              <span className="hidden h-5 w-px bg-line sm:block" />
+              <div className="flex flex-wrap items-center gap-1.5">
+                <label className="sr-only" htmlFor="discover-rating">
+                  Minimum rating
+                </label>
+                <select
+                  id="discover-rating"
+                  value={minRating}
+                  onChange={(event) => setMinRating(Number(event.target.value))}
+                  className="rounded-full border border-ink/[0.09] bg-white/55 px-3 py-2 text-[11.5px] font-semibold text-ink/70 outline-none transition-colors hover:bg-white focus:border-ink/30"
+                >
+                  {RATING_OPTIONS.map((option) => (
+                    <option key={option.label} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <label className="sr-only" htmlFor="discover-price">
+                  Maximum dish price
+                </label>
+                <select
+                  id="discover-price"
+                  value={maxPrice}
+                  onChange={(event) => setMaxPrice(Number(event.target.value))}
+                  className="rounded-full border border-ink/[0.09] bg-white/55 px-3 py-2 text-[11.5px] font-semibold text-ink/70 outline-none transition-colors hover:bg-white focus:border-ink/30"
+                >
+                  {PRICE_OPTIONS.map((option) => (
+                    <option key={option.label} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <label className="sr-only" htmlFor="discover-eta">
+                  Maximum ETA
+                </label>
+                <select
+                  id="discover-eta"
+                  value={maxEta}
+                  onChange={(event) => setMaxEta(Number(event.target.value))}
+                  className="rounded-full border border-ink/[0.09] bg-white/55 px-3 py-2 text-[11.5px] font-semibold text-ink/70 outline-none transition-colors hover:bg-white focus:border-ink/30"
+                >
+                  {ETA_OPTIONS.map((option) => (
+                    <option key={option.label} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <label className="sr-only" htmlFor="discover-distance">
+                  Maximum distance
+                </label>
+                <select
+                  id="discover-distance"
+                  value={maxDistance}
+                  onChange={(event) => setMaxDistance(Number(event.target.value))}
+                  className="rounded-full border border-ink/[0.09] bg-white/55 px-3 py-2 text-[11.5px] font-semibold text-ink/70 outline-none transition-colors hover:bg-white focus:border-ink/30"
+                >
+                  {DISTANCE_OPTIONS.map((option) => (
+                    <option key={option.label} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             <div className="hide-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
@@ -167,6 +316,7 @@ export default function Discover() {
             <div className="mt-4 grid gap-3.5 sm:grid-cols-2 2xl:grid-cols-3">
               {visible.map((restaurant) => {
                 const eta = restaurantEtaMinutes(restaurant, user.address);
+                const distanceKm = Math.round(haversineKm(user.address, restaurant) * 10) / 10;
                 const image = restaurantImage(restaurant.id, restaurant.cuisine);
                 const fallbackImage = restaurantImageFallback(restaurant.cuisine);
                 return (
@@ -217,7 +367,8 @@ export default function Discover() {
                         {restaurant.name}
                       </h2>
                       <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
-                        {PRICE_COPY[restaurant.price_band] ?? "Twiggy kitchen"} · {etaCopy(eta)} ETA · {restaurant.open_hours}
+                        {PRICE_COPY[restaurant.price_band] ?? "Twiggy kitchen"} · {etaCopy(eta)} ETA · {distanceKm} km away ·{" "}
+                        {restaurant.open_hours}
                       </p>
                       <div className="mt-4 flex items-center justify-between gap-2">
                         <span className="text-[11.5px] font-medium text-ink/55">
