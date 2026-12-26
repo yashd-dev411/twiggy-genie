@@ -130,7 +130,7 @@ function ContextSuggestions({ city, busy }: { city: string; busy: boolean }) {
             disabled={busy}
             onClick={() => void runtime.sendMessage(chip.prompt)}
             title={chip.reason}
-            className="inline-flex items-center gap-1.5 rounded-full border border-ink/[0.09] bg-cream/70 px-2.5 py-1.5 text-[11.5px] font-medium text-ink/75 transition-colors hover:border-ink/20 hover:bg-white disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full border border-ink/[0.09] bg-cream/70 px-3 py-2 text-[11.5px] font-medium text-ink/75 transition-colors hover:border-ink/20 hover:bg-white disabled:opacity-50"
           >
             <Sparkles size={11} className="text-sun-3" />
             {chip.label}
@@ -205,7 +205,7 @@ export default function GenieStage() {
               type="button"
               onClick={() => void runtime.newChat()}
               disabled={state.busy}
-              className="pill border-ink/10! bg-cream/65! px-3! py-2! text-[11.5px]! font-semibold!"
+              className="pill border-ink/10! bg-cream/65! px-3! py-2.5! text-[11.5px]! font-semibold!"
               title="Start a new chat. Your cart is kept; any pending confirmation is cancelled."
             >
               <Plus size={13} />
@@ -293,7 +293,7 @@ function Landing() {
               <button
                 type="button"
                 onClick={() => runtime.openProfile()}
-                className="font-semibold text-ink underline decoration-ink/20 underline-offset-4 transition-colors hover:decoration-ink"
+                className="-my-1 inline-flex min-h-7 items-center px-1.5 font-semibold text-ink underline decoration-ink/20 underline-offset-4 transition-colors hover:decoration-ink"
               >
                 Edit
               </button>
@@ -455,7 +455,7 @@ function AssistantTurn({ message }: { message: ChatMessage }) {
               <button
                 type="button"
                 onClick={() => readAloud(message.text)}
-                className="-ml-1 inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-ink/[0.06] hover:text-ink"
+                className="-ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-ink/[0.06] hover:text-ink"
                 aria-label="Read this reply aloud"
                 title="Read aloud"
               >

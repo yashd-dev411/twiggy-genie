@@ -790,7 +790,16 @@ export class GenieRuntime {
     this.setState({ ui: { ...this.state.ui, engineOpen: false } });
   }
 
+  /** Re-read the signed-in user's orders (for example after a group checkout). */
+  refreshOrders(): void {
+    const backend = this.backend;
+    const user = this.state.user;
+    if (!backend || !user) return;
+    this.setState({ orders: backend.getOrders(user.id) });
+  }
+
   openTracker(orderId: string): void {
+    this.refreshOrders();
     this.setState({ ui: { ...this.state.ui, trackerOrderId: orderId, menuRestaurantId: null } });
   }
 

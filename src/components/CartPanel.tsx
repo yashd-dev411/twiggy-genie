@@ -151,7 +151,7 @@ export default function CartPanel({
                 <button
                   type="button"
                   onClick={() => runtime.openProfile()}
-                  className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-[10.5px] font-semibold text-cream/75 transition-colors hover:bg-white/10 hover:text-cream"
+                  className="rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-2 text-[10.5px] font-semibold text-cream/75 transition-colors hover:bg-white/10 hover:text-cream"
                 >
                   Edit
                 </button>
@@ -236,7 +236,7 @@ export default function CartPanel({
                               ? `Remove ${baseDishName(item.dish.name)}`
                               : `Reduce ${baseDishName(item.dish.name)} quantity`
                           }
-                          className="grid h-7 w-7 place-items-center rounded-full text-cream/70 transition-colors hover:bg-white/10 hover:text-cream disabled:opacity-35"
+                          className="grid h-8 w-8 place-items-center rounded-full text-cream/70 transition-colors hover:bg-white/10 hover:text-cream disabled:opacity-35"
                         >
                           {item.qty === 1 ? <Trash2 size={11} /> : <Minus size={12} />}
                         </button>
@@ -246,7 +246,7 @@ export default function CartPanel({
                           onClick={() => runtime.setCartQty(item.dish.id, item.qty + 1)}
                           disabled={state.busy || item.qty >= MAX_QTY}
                           aria-label={`Increase ${baseDishName(item.dish.name)} quantity`}
-                          className="grid h-7 w-7 place-items-center rounded-full text-cream/70 transition-colors hover:bg-white/10 hover:text-cream disabled:opacity-35"
+                          className="grid h-8 w-8 place-items-center rounded-full text-cream/70 transition-colors hover:bg-white/10 hover:text-cream disabled:opacity-35"
                         >
                           <Plus size={12} />
                         </button>
@@ -255,7 +255,7 @@ export default function CartPanel({
                         type="button"
                         onClick={() => runtime.removeCartItem(item.dish.id)}
                         disabled={state.busy}
-                        className="text-[10.5px] font-medium text-cream/35 underline decoration-cream/15 underline-offset-4 transition-colors hover:text-cream/75 disabled:opacity-35"
+                        className="px-1 py-1.5 text-[10.5px] font-medium text-cream/35 underline decoration-cream/15 underline-offset-4 transition-colors hover:text-cream/75 disabled:opacity-35"
                       >
                         Remove
                       </button>

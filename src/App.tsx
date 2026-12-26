@@ -14,9 +14,15 @@ export default function App() {
 
   useEffect(() => {
     void runtime.init();
+  }, []);
+
+  const userId = state.user?.id ?? null;
+  // Open the group table from an invite link, including right after sign in or sign up.
+  useEffect(() => {
+    if (!state.ready || !userId) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("group")) runtime.openGroup();
-  }, []);
+  }, [state.ready, userId]);
 
   if (!state.ready) return <BootScreen />;
 

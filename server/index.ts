@@ -579,7 +579,7 @@ async function handleGroups(
     sendJson(res, 200, backend.joinGroup(code, name, optionalUserId(req)));
     return true;
   }
-  if (path === `/api/groups/${codeRe}` && method === "GET") {
+  if (new RegExp(`^/api/groups/${codeRe}$`).test(path) && method === "GET") {
     const match = new RegExp(`^/api/groups/${codeRe}$`).exec(path)!;
     sendJson(res, 200, { group: backend.getGroup(match[1]) });
     return true;

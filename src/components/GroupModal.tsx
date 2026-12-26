@@ -132,9 +132,9 @@ export default function GroupModal() {
     setQuery("");
     setJoinName((current) => current || user.name);
     const params = new URLSearchParams(window.location.search);
-    const invite = params.get("group");
+    const invite = params.get("group")?.trim().toUpperCase().slice(0, 10) || null;
     const stored = readStored(user.id);
-    if (stored) {
+    if (stored && (!invite || invite === stored.code)) {
       setJoinCode(stored.code);
       void (async () => {
         try {
@@ -147,9 +147,11 @@ export default function GroupModal() {
       })();
       return;
     }
+    // A fresh invite link wins over an older membership saved on this device.
+    if (stored) writeStored(user.id, null);
     setGroup(null);
     setMemberId(null);
-    if (invite) setJoinCode(invite.toUpperCase().slice(0, 10));
+    if (invite) setJoinCode(invite);
   }, [open, user]);
 
   // Host kitchen list (only when signed in over the server and not in a group yet).
@@ -207,12 +209,20 @@ export default function GroupModal() {
     }
   }
 
+  function clearInviteParam() {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("group")) return;
+    url.searchParams.delete("group");
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }
+
   function adopt(next: GroupView, nextMemberId?: string) {
     setGroup(next);
     const resolved = nextMemberId ?? memberId;
     if (resolved) {
       setMemberId(resolved);
       writeStored(user!.id, { code: next.code, memberId: resolved });
+      clearInviteParam();
     }
   }
 
@@ -292,6 +302,8 @@ export default function GroupModal() {
       );
       adopt(data.group);
       setConfirming(false);
+      runtime.closeGroup();
+      runtime.refreshOrders();
       runtime.showToast(`Group order ${data.order.id} placed for ${inr(data.order.total)}.`, "success");
       runtime.openTracker(data.order.id);
     });
@@ -299,6 +311,7 @@ export default function GroupModal() {
 
   function leaveGroup() {
     writeStored(user!.id, null);
+    clearInviteParam();
     setGroup(null);
     setMemberId(null);
     setError(null);
@@ -308,20 +321,38 @@ export default function GroupModal() {
   function copyInvite() {
     if (!group) return;
     const link = `${window.location.origin}${window.location.pathname}?group=${group.code}`;
-    void navigator.clipboard
-      ?.writeText(link)
-      .then(() => {
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      })
-      .catch(() => undefined);
+    const done = () => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    };
+    const fallback = () => {
+      try {
+        const area = document.createElement("textarea");
+        area.value = link;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        if (ok) done();
+        else runtime.showToast("Could not copy the link. Share the group code instead.", "info");
+      } catch {
+        runtime.showToast("Could not copy the link. Share the group code instead.", "info");
+      }
+    };
+    if (navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(link).then(done, fallback);
+    } else {
+      fallback();
+    }
   }
 
-  const filteredMenu = group
-    ? group.menu
-        .filter((dish) => dish.name.toLowerCase().includes(query.trim().toLowerCase()))
-        .slice(0, 18)
+  const matchingMenu = group
+    ? group.menu.filter((dish) => dish.name.toLowerCase().includes(query.trim().toLowerCase()))
     : [];
+  const filteredMenu = matchingMenu.slice(0, 18);
 
   return (
     <div
@@ -454,7 +485,7 @@ export default function GroupModal() {
                 <button
                   type="button"
                   onClick={copyInvite}
-                  className="pill border-line! bg-white/65! px-3! py-2! text-[11.5px]! font-semibold!"
+                  className="pill border-line! bg-white/65! px-3! py-2.5! text-[11.5px]! font-semibold!"
                 >
                   {copied ? <Check size={13} /> : <Copy size={13} />}
                   {copied ? "Link copied" : "Copy invite link"}
@@ -463,7 +494,7 @@ export default function GroupModal() {
                   type="button"
                   onClick={refresh}
                   disabled={busy}
-                  className="pill border-line! bg-white/65! px-3! py-2! text-[11.5px]! font-semibold!"
+                  className="pill border-line! bg-white/65! px-3! py-2.5! text-[11.5px]! font-semibold!"
                 >
                   <RefreshCw size={13} className={busy ? "spin-slow" : ""} />
                   Refresh
@@ -515,7 +546,7 @@ export default function GroupModal() {
                               onClick={() => removeItem(item.id)}
                               disabled={busy}
                               aria-label={`Remove ${item.name}`}
-                              className="grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-flame"
+                              className="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-flame"
                             >
                               <Trash2 size={13} />
                             </button>
@@ -532,6 +563,7 @@ export default function GroupModal() {
                         className="rounded-full border border-line bg-white/60 px-2.5 py-1 text-[11px] text-ink/70"
                       >
                         {member.name}
+                        {member.id === memberId ? " (you)" : ""}
                         {member.role === "host" ? " · host" : ""}
                         {member.subtotal > 0 ? ` · ${inr(member.subtotal)}` : ""}
                       </span>
@@ -645,7 +677,7 @@ export default function GroupModal() {
                               type="button"
                               onClick={() => addItem(dish.id)}
                               disabled={busy || !memberId}
-                              className="pill border-line! bg-white! px-2.5! py-1.5! text-[11px]! font-semibold!"
+                              className="pill border-line! bg-white! px-3! py-2.5! text-[11.5px]! font-semibold!"
                               aria-label={`Add ${dish.name} to the group cart`}
                             >
                               <Plus size={12} />
@@ -659,6 +691,11 @@ export default function GroupModal() {
                           </li>
                         )}
                       </ul>
+                      {matchingMenu.length > filteredMenu.length && (
+                        <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                          Showing {filteredMenu.length} of {matchingMenu.length} dishes. Search to find the rest.
+                        </p>
+                      )}
                     </>
                   )}
                 </div>
