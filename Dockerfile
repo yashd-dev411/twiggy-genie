@@ -22,7 +22,6 @@ RUN npm run build
 ENV PORT=8787 \
     HOST=0.0.0.0 \
     TWIGGY_DB_FILE=/data/twiggy.db
-VOLUME ["/data"]
 EXPOSE 8787
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
