@@ -400,6 +400,7 @@ See [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md) for requirement-by-requir
 - **Dataset:** the supplied Twiggy Genie dataset (`restaurants.json`, `dishes.json`, `intents.json`) — 120 kitchens, 3,000 dishes, 40 intents; seed data is used unmodified, including the deliberately injected restaurant descriptions.
 - **Food photography:** Pexels, bundled under `src/assets/food/` — Pure Punjabi, Jack Baghel, Alberta Studios / Harish .P, Nano Erdozain, Swapnali Khaire, Novkov Visuals, Dino Uniyal, Ganshyam Ramchandanni, Aditya Mara, Chait Goli. Images are illustrative category photography, not photographs of the dataset's named dishes.
 - **Restaurant cover photos:** 120 unique images in `public/food/restaurants/` — AI-generated food photography created for this project (one original category image per cuisine plus generated dish tiles), so each kitchen has a distinct cover. No third-party stock photos or attribution requirements; details in [`docs/IMAGE_CREDITS.md`](docs/IMAGE_CREDITS.md).
-- **Fonts:** Fraunces and DM Sans (variable, via Fontsource, SIL OFL).
+- **Fonts:** Fraunces, DM Sans and JetBrains Mono (variable, via Fontsource, SIL OFL).
 - **Icons:** Lucide (ISC).
+- **Interface direction:** a printed-kitchen-docket system (paper ramp, ink, mono figures, one tomato accent). The `BlurText` headline reveal in `src/components/bits/BlurText.tsx` is vendored from [React Bits](https://github.com/DavidHDev/react-bits) (MIT) and uses `motion`. The layout and copy passes were reviewed against the [unslop](https://github.com/heydamir/unslop) checklist by Damir Sokolovsky (CC BY 4.0).
 - **MCP:** `@modelcontextprotocol/sdk` (MIT); schema validation with Zod (MIT).

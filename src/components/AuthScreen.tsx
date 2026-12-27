@@ -5,6 +5,7 @@ import { CITIES, DIET_LABEL } from "@/core/catalog";
 import type { City, Diet } from "@/core/types";
 import { HERO_IMAGES } from "@/ui/food";
 import { Logo, TwiggyMark } from "@/components/Frame";
+import BlurText from "@/components/bits/BlurText";
 
 type Mode = "signin" | "signup";
 
@@ -62,86 +63,87 @@ export default function AuthScreen() {
 
   return (
     <div className="app-shell min-h-dvh p-3 sm:p-5">
-      <div className="mx-auto grid min-h-[calc(100dvh-24px)] w-full max-w-[1440px] gap-4 sm:min-h-[calc(100dvh-40px)] lg:grid-cols-[1.04fr_0.96fr]">
-        {/* Brand panel */}
-        <section className="grain grain-dark relative flex min-h-[330px] flex-col justify-between overflow-hidden rounded-[30px] bg-moss p-7 text-cream sm:p-10 lg:min-h-[calc(100dvh-40px)]">
-          <img
-            src={HERO_IMAGES.thali}
-            alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.38]"
-            aria-hidden="true"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(145deg,rgba(18,36,27,.98)_0%,rgba(18,36,27,.88)_38%,rgba(18,36,27,.35)_100%)]" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 h-[320px] w-[320px] rounded-full bg-sun/20 blur-3xl" />
-
-          <div className="relative z-10 flex items-start justify-between gap-4">
-            <Logo dark />
-            <span className="hidden items-center gap-2 rounded-full border border-cream/15 bg-cream/[0.06] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/60 sm:inline-flex">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sun opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sun" />
+      <div className="mx-auto grid min-h-[calc(100dvh-24px)] w-full max-w-[1360px] gap-4 sm:min-h-[calc(100dvh-40px)] lg:grid-cols-[1.02fr_0.98fr]">
+        {/* Cover panel: one real dish, then the promise on solid moss. */}
+        <section className="relative flex min-h-[340px] flex-col overflow-hidden rounded-[20px] bg-moss text-cream">
+          <div className="relative min-h-[180px] flex-1">
+            <img src={HERO_IMAGES.thali} alt="A North Indian thali" className="h-full w-full object-cover" />
+            <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3">
+              <span className="inline-flex items-center rounded-lg bg-cream px-2.5 py-2">
+                <Logo />
               </span>
-              {runtime.isRemote() ? "MCP-connected" : "Local preview"}
-            </span>
-          </div>
-
-          <div className="relative z-10 mt-10 max-w-[500px]">
-            <p className="eyebrow text-cream/50!">Your table, handled</p>
-            <h1 className="display mt-4 text-[46px] text-cream sm:text-[60px] xl:text-[74px]">
-              Your table,
-              <br />
-              <em className="text-sun-2">handled.</em>
-            </h1>
-            <p className="mt-5 max-w-[430px] text-[14.5px] leading-relaxed text-cream/65">
-              Tell Genie what you're craving. It reads every menu against your taste profile, builds your cart and
-              waits for your yes before a single order goes through.
+              <span className="hidden items-center gap-2 rounded-lg bg-moss/90 px-3 py-2 text-[12px] text-cream/85 sm:inline-flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-sun" />
+                {runtime.isRemote() ? "MCP-connected" : "Local preview"}
+              </span>
+            </div>
+            <p className="absolute bottom-4 left-4 max-w-[300px] rounded-lg bg-cream/95 px-3.5 py-2.5 text-[12px] leading-snug text-ink">
+              Tonight's plate, picked from your city's kitchens and checked against your rules.
             </p>
           </div>
 
-          <div className="relative z-10 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.15em] text-cream/45">
-            <span>120 kitchens</span>
-            <span className="h-1 w-1 rounded-full bg-cream/25" />
-            <span>3,000 dishes</span>
-            <span className="h-1 w-1 rounded-full bg-cream/25" />
-            <span>6 cities</span>
+          <div className="px-6 pb-7 pt-7 sm:px-10 sm:pb-9 sm:pt-8">
+            <p className="text-[12px] text-cream/60">Your food concierge</p>
+            <h1 className="mt-2">
+              <BlurText
+                text="Food, sorted"
+                animateBy="words"
+                direction="top"
+                delay={90}
+                stepDuration={0.45}
+                className="display text-[42px] leading-[1] text-cream sm:text-[54px] xl:text-[62px]"
+              />
+              <BlurText
+                text="by conversation."
+                animateBy="words"
+                direction="top"
+                delay={90}
+                stepDuration={0.45}
+                className="display text-[42px] leading-[1] text-sun-2 sm:text-[54px] xl:text-[62px]"
+              />
+            </h1>
+            <p className="mt-4 max-w-[430px] text-[14px] leading-relaxed text-cream/70">
+              Say what you feel like, in English or Hinglish. Genie reads every menu against your taste profile, builds
+              the cart, and waits for your yes before it orders.
+            </p>
+            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-cream/15 pt-5 text-[12px]">
+              {[
+                ["120", "kitchens"],
+                ["3,000", "dishes"],
+                ["6", "cities"],
+              ].map(([value, label]) => (
+                <div key={label} className="flex items-baseline gap-2">
+                  <dt className="mono text-[15px] text-cream">{value}</dt>
+                  <dd className="text-cream/55">{label}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        {/* Auth panel */}
-        <section className="flex items-center rounded-[30px] border border-ink/[0.08] bg-cream/85 p-6 shadow-card sm:p-10 lg:p-12 xl:p-16">
-          <div className="mx-auto w-full max-w-[430px]">
-            <div className="mb-8 flex items-center gap-3 sm:hidden">
-              <TwiggyMark size={32} />
-              <span className="font-display text-[26px] font-semibold leading-none tracking-[-0.05em]">twiggy</span>
+        {/* Form panel */}
+        <section className="flex items-center rounded-[20px] border border-line bg-cream p-6 sm:p-10 lg:p-12 xl:p-14">
+          <div className="mx-auto w-full max-w-[420px]">
+            <div className="mb-7 flex items-center gap-2.5 sm:hidden">
+              <TwiggyMark size={28} />
+              <span className="font-display text-[24px] font-semibold leading-none tracking-[-0.035em]">twiggy</span>
             </div>
 
             <p className="eyebrow">
-              <ShieldCheck size={13} />
-              Your personal food concierge
+              <ShieldCheck size={15} strokeWidth={1.75} className="text-sage-deep" />
+              Profile-checked ordering
             </p>
-            <h2 className="display mt-4 text-[38px] leading-[0.98] sm:text-[44px]">
-              {mode === "signin" ? (
-                <>
-                  Welcome back.
-                  <br />
-                  <em className="text-flame">What's for dinner?</em>
-                </>
-              ) : (
-                <>
-                  A seat at
-                  <br />
-                  <em className="text-flame">your table.</em>
-                </>
-              )}
+            <h2 className="display mt-3 text-[34px] leading-[1.02] sm:text-[40px]">
+              {mode === "signin" ? "Sign in to Genie" : "Create your account"}
             </h2>
-            <p className="mt-4 max-w-[380px] text-[14px] leading-relaxed text-ink/60">
+            <p className="mt-3 max-w-[380px] text-[13.5px] leading-relaxed text-ink/65">
               {mode === "signin"
-                ? "Sign in to pick up your cart, your usual order and the taste profile Genie checks every dish against."
-                : "Create an account in a few seconds. Then tell Genie what you feel like — in English or Hinglish."}
+                ? "Pick up your cart, your usual order and the taste profile Genie checks every dish against."
+                : "It takes a few seconds. Then tell Genie what you feel like, in English or Hinglish."}
             </p>
 
             <div
-              className="mt-7 grid grid-cols-2 gap-1 rounded-full border border-line bg-paper/55 p-1"
+              className="mt-7 grid grid-cols-2 gap-1 rounded-[12px] border border-line bg-paper p-1"
               role="tablist"
               aria-label="Account mode"
             >
@@ -152,8 +154,8 @@ export default function AuthScreen() {
                   role="tab"
                   aria-selected={mode === item}
                   onClick={() => switchMode(item)}
-                  className={`rounded-full px-4 py-2.5 text-[12.5px] font-semibold transition-colors ${
-                    mode === item ? "bg-ink text-cream shadow-sm" : "text-ink/55 hover:text-ink"
+                  className={`rounded-[9px] px-4 py-2.5 text-[13px] font-medium transition-colors ${
+                    mode === item ? "bg-ink text-cream" : "text-ink/60 hover:text-ink"
                   }`}
                 >
                   {item === "signin" ? "Sign in" : "Create account"}
@@ -164,7 +166,7 @@ export default function AuthScreen() {
             <form onSubmit={submit} className="mt-5 space-y-4" noValidate>
               {mode === "signup" && (
                 <div>
-                  <label htmlFor="auth-name" className="mb-1.5 block text-[12px] font-semibold text-ink/70">
+                  <label htmlFor="auth-name" className="mb-1.5 block text-[12.5px] font-medium text-ink/75">
                     Your name
                   </label>
                   <input
@@ -183,7 +185,7 @@ export default function AuthScreen() {
               )}
 
               <div>
-                <label htmlFor="auth-email" className="mb-1.5 block text-[12px] font-semibold text-ink/70">
+                <label htmlFor="auth-email" className="mb-1.5 block text-[12.5px] font-medium text-ink/75">
                   Email
                 </label>
                 <input
@@ -202,7 +204,7 @@ export default function AuthScreen() {
               </div>
 
               <div>
-                <label htmlFor="auth-password" className="mb-1.5 block text-[12px] font-semibold text-ink/70">
+                <label htmlFor="auth-password" className="mb-1.5 block text-[12.5px] font-medium text-ink/75">
                   Password
                 </label>
                 <input
@@ -222,7 +224,7 @@ export default function AuthScreen() {
               {mode === "signup" && (
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="auth-city" className="mb-1.5 block text-[12px] font-semibold text-ink/70">
+                    <label htmlFor="auth-city" className="mb-1.5 block text-[12.5px] font-medium text-ink/75">
                       Delivery city
                     </label>
                     <select
@@ -241,7 +243,7 @@ export default function AuthScreen() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="auth-budget" className="mb-1.5 block text-[12px] font-semibold text-ink/70">
+                    <label htmlFor="auth-budget" className="mb-1.5 block text-[12.5px] font-medium text-ink/75">
                       Usual budget
                     </label>
                     <div className="relative">
@@ -264,7 +266,7 @@ export default function AuthScreen() {
                     </div>
                   </div>
                   <div className="col-span-2">
-                    <label htmlFor="auth-diet" className="mb-1.5 block text-[12px] font-semibold text-ink/70">
+                    <label htmlFor="auth-diet" className="mb-1.5 block text-[12.5px] font-medium text-ink/75">
                       How do you eat?
                     </label>
                     <select
@@ -288,27 +290,23 @@ export default function AuthScreen() {
               {error && (
                 <p
                   role="alert"
-                  className="rounded-2xl border border-flame/20 bg-flame-soft/70 px-4 py-3 text-[12.5px] leading-relaxed text-flame-2"
+                  className="rounded-[12px] border border-flame/25 bg-flame-soft px-4 py-3 text-[12.5px] leading-relaxed text-flame-2"
                 >
                   {error}
                 </p>
               )}
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="btn btn-sun w-full py-3.5! text-[13.5px]!"
-              >
+              <button type="submit" disabled={submitting} className="btn btn-ink w-full py-3.5! text-[14px]!">
                 {submitting ? (
                   <LoaderCircle size={16} className="spin-slow" />
                 ) : (
-                  <ArrowRight size={16} strokeWidth={2.1} />
+                  <ArrowRight size={16} strokeWidth={1.9} />
                 )}
-                {submitting ? "One moment…" : mode === "signin" ? "Sign in to Genie" : "Create my account"}
+                {submitting ? "One moment…" : mode === "signin" ? "Sign in" : "Create account"}
               </button>
             </form>
 
-            <div className="my-5 flex items-center gap-3 text-[10.5px] font-medium uppercase tracking-[0.16em] text-faint">
+            <div className="my-5 flex items-center gap-3 text-[12px] text-faint">
               <span className="h-px flex-1 bg-line" />
               or skip the form
               <span className="h-px flex-1 bg-line" />
@@ -318,22 +316,20 @@ export default function AuthScreen() {
               type="button"
               onClick={() => void useDemo()}
               disabled={submitting}
-              className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-line bg-paper/45 px-4 py-3.5 text-left transition-colors hover:border-ink/20 hover:bg-paper/75"
+              className="group flex w-full items-center justify-between gap-3 rounded-[12px] border border-line bg-paper/60 px-4 py-3.5 text-left transition-colors hover:border-line-strong hover:bg-paper"
             >
               <span>
-                <span className="block text-[13px] font-semibold text-ink">Explore the demo account</span>
-                <span className="mt-0.5 block text-[11.5px] text-muted">
-                  Aarav's kitchen in Bengaluru · vegetarian, no peanuts
+                <span className="block text-[13.5px] font-medium text-ink">Use the demo account</span>
+                <span className="mt-0.5 block text-[12px] text-muted">
+                  Aarav in Bengaluru · vegetarian, no peanuts · ₹500 budget
                 </span>
               </span>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-cream transition-transform group-hover:translate-x-0.5">
-                <ArrowRight size={15} />
-              </span>
+              <ArrowRight size={16} strokeWidth={1.75} className="shrink-0 text-ink/60" />
             </button>
 
-            <p className="mt-5 text-center text-[11.5px] leading-relaxed text-muted">
-              Demo credentials for the sign-in form: <span className="font-medium text-ink/70">demo@twiggy.in</span> /{" "}
-              <span className="font-medium text-ink/70">genie123</span>.{" "}
+            <p className="mt-5 text-[12px] leading-relaxed text-muted">
+              Demo login for the form: <span className="font-medium text-ink/75">demo@twiggy.in</span> /{" "}
+              <span className="font-medium text-ink/75">genie123</span>.{" "}
               {runtime.isRemote()
                 ? "Accounts, carts and orders are saved on the Twiggy server."
                 : "This standalone preview keeps accounts in this browser."}

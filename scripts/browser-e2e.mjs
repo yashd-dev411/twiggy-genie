@@ -166,11 +166,11 @@ if ((await count(track)) > 0) {
 // --- Sign out → auth screen → demo sign in again ---
 await page.getByRole("button", { name: "Open taste profile" }).click();
 await page.getByRole("button", { name: "Sign out" }).click();
-await page.getByText("Welcome back.").waitFor({ timeout: 8000 });
+await page.getByText("Sign in to Genie").waitFor({ timeout: 8000 });
 await page.waitForTimeout(300);
 await shot(page, "11-sign-in");
-ok((await page.getByRole("button", { name: /Explore the demo account/i }).count()) === 1, "signed-out screen offers the demo account");
-await page.getByRole("button", { name: /Explore the demo account/i }).click();
+ok((await page.getByRole("button", { name: /Use the demo account/i }).count()) === 1, "signed-out screen offers the demo account");
+await page.getByRole("button", { name: /Use the demo account/i }).click();
 await page.locator("#genie-composer").waitFor({ timeout: 15000 });
 await page.getByText("Done — your order", { exact: false }).first().waitFor({ timeout: 8000 }).catch(() => undefined);
 ok(await within(page, THREAD, "Done — your order").catch(() => false), "chat history and order survive signing out and back in");

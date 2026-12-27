@@ -40,6 +40,9 @@ const DISTANCE_OPTIONS = [
   { label: "Within 10 km", value: 10 },
 ];
 
+const SELECT_CLASS =
+  "rounded-[9px] border border-line bg-cream px-3 py-2 text-[12.5px] text-ink/75 outline-none transition-colors hover:border-line-strong focus:border-ink/40";
+
 export default function Discover() {
   const state = useRuntime();
   const user = state.user;
@@ -100,70 +103,70 @@ export default function Discover() {
   }
 
   return (
-    <div className="grain flex h-full min-h-0 flex-col overflow-hidden rounded-[30px] border border-ink/[0.08] bg-cream/[0.94] shadow-card">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[20px] border border-line bg-cream">
       <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
         <div className="mx-auto w-full max-w-[1120px]">
-          <div className="flex flex-wrap items-end justify-between gap-5">
+          <div className="flex flex-wrap items-end justify-between gap-5 border-b border-line pb-6">
             <div className="min-w-0">
               <p className="eyebrow">
-                <Compass size={13} className="text-flame" />
+                <Compass size={15} strokeWidth={1.75} />
                 Discover
               </p>
-              <h1 className="display mt-4 text-[46px] text-ink sm:text-[58px]">
-                Good food,
-                <br />
-                <em className="text-flame">no guesswork.</em>
+              <h1 className="display mt-3 text-[38px] text-ink sm:text-[50px]">
+                Good food, <span className="text-flame">no guesswork</span>
               </h1>
-              <p className="mt-3 max-w-[520px] text-pretty text-[13.5px] leading-relaxed text-ink/60">
+              <p className="mt-3 max-w-[540px] text-pretty text-[13.5px] leading-relaxed text-ink/65">
                 Real kitchens in {user.city}, read straight from Twiggy's catalogue. Add a dish yourself, or let Genie do
                 the reading — it knows your diet, allergens and usual budget.
               </p>
             </div>
-            <div className="hidden items-center gap-2.5 rounded-[20px] border border-line bg-white/55 px-4 py-3 sm:flex">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-sun/70 text-ink">
-                <Star size={15} fill="currentColor" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[11px] font-semibold text-ink">{openCount} open right now</span>
-                <span className="mt-0.5 block text-[10.5px] text-muted">{cityCount} kitchens in {user.city}</span>
-              </span>
+            <div className="hidden shrink-0 text-right text-[12px] leading-relaxed sm:block">
+              <p className="flex items-center justify-end gap-2 text-ink">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#3f8f5f]" />
+                {openCount} open right now
+              </p>
+              <p className="mt-1 text-muted">{cityCount} kitchens in {user.city}</p>
             </div>
           </div>
 
-          <div className="mt-7 flex flex-col gap-3">
+          <div className="mt-6 flex flex-col gap-3">
             <div className="flex flex-col gap-2.5 md:flex-row md:items-center">
               <label className="relative flex-1">
                 <span className="sr-only">Search kitchens in your city</span>
-                <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
+                <Search
+                  size={16}
+                  strokeWidth={1.75}
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+                />
                 <input
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={`Search kitchens or cuisines in ${user.city}`}
-                  className="field rounded-full! py-3.5! pl-11! text-[13px]"
+                  className="field py-3! pl-10! text-[13.5px]"
                 />
               </label>
               <button
                 type="button"
                 onClick={() => setOpenOnly((value) => !value)}
                 aria-pressed={openOnly}
-                className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full border px-4 py-3 text-[12px] font-semibold transition-colors ${
-                  openOnly ? "border-ink bg-ink text-cream" : "border-line bg-white/55 text-ink/65 hover:bg-white"
+                className={`inline-flex h-[46px] shrink-0 items-center justify-center gap-2 rounded-[12px] border px-4 text-[13px] transition-colors ${
+                  openOnly ? "border-ink bg-ink text-cream" : "border-line bg-cream text-ink/70 hover:border-line-strong"
                 }`}
               >
-                <span className={`h-2 w-2 rounded-full ${openOnly ? "bg-sun" : "bg-[#3f8f5f]"}`} />
+                <span className={`h-1.5 w-1.5 rounded-full ${openOnly ? "bg-sun" : "bg-[#3f8f5f]"}`} />
                 Open now
               </button>
             </div>
 
-            <div className="flex flex-col gap-2.5 rounded-[22px] border border-line bg-white/40 p-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-col gap-3 rounded-[14px] border border-line bg-paper/50 p-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setVegOnly((value) => !value)}
                   aria-pressed={vegOnly}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[11.5px] font-semibold transition-colors ${
-                    vegOnly ? "border-ink bg-ink text-cream" : "border-ink/[0.09] bg-white/55 text-ink/65 hover:bg-white"
+                  className={`inline-flex items-center gap-2 rounded-[9px] border px-3 py-2 text-[12.5px] transition-colors ${
+                    vegOnly ? "border-ink bg-ink text-cream" : "border-line bg-cream text-ink/70 hover:border-line-strong"
                   }`}
                 >
                   <span className="grid h-3.5 w-3.5 place-items-center rounded-[3px] border border-current">
@@ -175,15 +178,15 @@ export default function Discover() {
                   type="button"
                   onClick={() => setJainOnly((value) => !value)}
                   aria-pressed={jainOnly}
-                  className={`rounded-full border px-3 py-2 text-[11.5px] font-semibold transition-colors ${
-                    jainOnly ? "border-ink bg-ink text-cream" : "border-ink/[0.09] bg-white/55 text-ink/65 hover:bg-white"
+                  className={`rounded-[9px] border px-3 py-2 text-[12.5px] transition-colors ${
+                    jainOnly ? "border-ink bg-ink text-cream" : "border-line bg-cream text-ink/70 hover:border-line-strong"
                   }`}
                 >
                   Jain-friendly
                 </button>
               </div>
               <span className="hidden h-5 w-px bg-line sm:block" />
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <label className="sr-only" htmlFor="discover-rating">
                   Minimum rating
                 </label>
@@ -191,7 +194,7 @@ export default function Discover() {
                   id="discover-rating"
                   value={minRating}
                   onChange={(event) => setMinRating(Number(event.target.value))}
-                  className="rounded-full border border-ink/[0.09] bg-white/55 px-3 py-2 text-[11.5px] font-semibold text-ink/70 outline-none transition-colors hover:bg-white focus:border-ink/30"
+                  className={SELECT_CLASS}
                 >
                   {RATING_OPTIONS.map((option) => (
                     <option key={option.label} value={option.value}>
@@ -206,7 +209,7 @@ export default function Discover() {
                   id="discover-price"
                   value={maxPrice}
                   onChange={(event) => setMaxPrice(Number(event.target.value))}
-                  className="rounded-full border border-ink/[0.09] bg-white/55 px-3 py-2 text-[11.5px] font-semibold text-ink/70 outline-none transition-colors hover:bg-white focus:border-ink/30"
+                  className={SELECT_CLASS}
                 >
                   {PRICE_OPTIONS.map((option) => (
                     <option key={option.label} value={option.value}>
@@ -221,7 +224,7 @@ export default function Discover() {
                   id="discover-eta"
                   value={maxEta}
                   onChange={(event) => setMaxEta(Number(event.target.value))}
-                  className="rounded-full border border-ink/[0.09] bg-white/55 px-3 py-2 text-[11.5px] font-semibold text-ink/70 outline-none transition-colors hover:bg-white focus:border-ink/30"
+                  className={SELECT_CLASS}
                 >
                   {ETA_OPTIONS.map((option) => (
                     <option key={option.label} value={option.value}>
@@ -236,7 +239,7 @@ export default function Discover() {
                   id="discover-distance"
                   value={maxDistance}
                   onChange={(event) => setMaxDistance(Number(event.target.value))}
-                  className="rounded-full border border-ink/[0.09] bg-white/55 px-3 py-2 text-[11.5px] font-semibold text-ink/70 outline-none transition-colors hover:bg-white focus:border-ink/30"
+                  className={SELECT_CLASS}
                 >
                   {DISTANCE_OPTIONS.map((option) => (
                     <option key={option.label} value={option.value}>
@@ -256,10 +259,10 @@ export default function Discover() {
                     type="button"
                     onClick={() => setCuisine(item)}
                     aria-pressed={active}
-                    className={`shrink-0 rounded-full border px-3.5 py-2 text-[11.5px] font-semibold transition-colors ${
+                    className={`shrink-0 rounded-[9px] border px-3 py-2 text-[12.5px] transition-colors ${
                       active
                         ? "border-ink bg-ink text-cream"
-                        : "border-ink/[0.09] bg-white/45 text-ink/60 hover:border-ink/20 hover:bg-white/80 hover:text-ink"
+                        : "border-transparent text-ink/65 hover:border-line hover:bg-paper/70 hover:text-ink"
                     }`}
                   >
                     {item}
@@ -269,7 +272,7 @@ export default function Discover() {
             </div>
           </div>
 
-          <div className="mt-5 flex items-center justify-between gap-3 text-[11.5px] text-muted">
+          <div className="mt-4 flex items-center justify-between gap-3 border-b border-line pb-3 text-[12.5px] text-muted">
             <p>
               {visible.length} {visible.length === 1 ? "kitchen" : "kitchens"}
               {filtersActive ? " match your filters" : ` in ${user.city}`}
@@ -278,7 +281,7 @@ export default function Discover() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="font-semibold text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink"
+                className="text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink"
               >
                 Clear filters
               </button>
@@ -286,12 +289,12 @@ export default function Discover() {
           </div>
 
           {visible.length === 0 ? (
-            <div className="mt-5 flex flex-col items-center rounded-[28px] border border-dashed border-ink/15 bg-white/35 px-6 py-14 text-center">
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-sage text-ink">
-                <Search size={20} strokeWidth={1.7} />
+            <div className="mt-5 flex flex-col items-center rounded-[16px] border border-dashed border-line-strong bg-paper/40 px-6 py-14 text-center">
+              <span className="grid h-12 w-12 place-items-center rounded-[12px] bg-sage text-ink">
+                <Search size={20} strokeWidth={1.75} />
               </span>
-              <h2 className="mt-4 font-display text-[28px] leading-none tracking-[-0.025em]">
-                Nothing by that name tonight.
+              <h2 className="mt-4 font-display text-[26px] leading-tight tracking-[-0.02em]">
+                Nothing by that name tonight
               </h2>
               <p className="mt-2 max-w-[380px] text-[13px] leading-relaxed text-muted">
                 Try a cuisine, or clear your filters. Genie can also search every menu for a dish, a budget or a mood.
@@ -313,7 +316,7 @@ export default function Discover() {
               </div>
             </div>
           ) : (
-            <div className="mt-4 grid gap-3.5 sm:grid-cols-2 2xl:grid-cols-3">
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
               {visible.map((restaurant) => {
                 const eta = restaurantEtaMinutes(restaurant, user.address);
                 const distanceKm = Math.round(haversineKm(user.address, restaurant) * 10) / 10;
@@ -324,12 +327,12 @@ export default function Discover() {
                     key={restaurant.id}
                     type="button"
                     onClick={() => runtime.openMenu(restaurant.id)}
-                    className={`group flex h-full flex-col overflow-hidden rounded-[26px] border border-ink/[0.085] bg-cream text-left shadow-[0_1px_0_rgba(255,255,255,.65)_inset] transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-card focus-visible:-translate-y-0.5 ${
-                      restaurant.is_open ? "" : "opacity-[0.86]"
+                    className={`group flex h-full flex-col overflow-hidden rounded-[16px] border border-line bg-cream text-left transition-colors hover:border-line-strong ${
+                      restaurant.is_open ? "" : "opacity-90"
                     }`}
                     aria-label={`Open ${restaurant.name} menu`}
                   >
-                    <div className="relative h-[148px] w-full overflow-hidden bg-paper-deep">
+                    <div className="relative h-[152px] w-full overflow-hidden bg-paper-deep">
                       <img
                         src={image}
                         alt=""
@@ -341,42 +344,35 @@ export default function Discover() {
                             img.src = fallbackImage;
                           }
                         }}
-                        className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
-                          restaurant.is_open ? "" : "grayscale-[0.6]"
-                        }`}
+                        className={`h-full w-full object-cover ${restaurant.is_open ? "" : "grayscale-[0.6]"}`}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/5 to-transparent" />
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-cream/95 px-2.5 py-1.5 text-[10px] font-semibold text-ink shadow-sm backdrop-blur">
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            restaurant.is_open ? "bg-[#3f8f5f]" : "bg-flame"
-                          }`}
-                        />
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-cream/95 px-2.5 py-1.5 text-[11.5px] font-medium text-ink">
+                        <span className={`h-1.5 w-1.5 rounded-full ${restaurant.is_open ? "bg-[#3f8f5f]" : "bg-flame"}`} />
                         {restaurant.is_open ? "Open now" : `Closed · opens ${restaurant.open_hours.split("-")[0]}`}
                       </span>
-                      <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-ink/70 px-2.5 py-1.5 text-[10.5px] font-semibold text-cream backdrop-blur">
-                        <Star size={10} fill="currentColor" />
+                      <span className="mono absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-ink/85 px-2.5 py-1.5 text-[11.5px] text-cream">
+                        <Star size={11} fill="currentColor" />
                         {restaurant.rating.toFixed(1)}
-                      </span>
-                      <span className="absolute bottom-3 left-3 text-[9.5px] font-semibold uppercase tracking-[0.17em] text-cream/85">
-                        {restaurant.cuisine}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-4">
-                      <h2 className="font-display text-[23px] leading-[1.02] tracking-[-0.025em] text-ink">
+                      <p className="text-[12px] text-flame">{restaurant.cuisine}</p>
+                      <h2 className="mt-1 font-display text-[22px] leading-[1.08] tracking-[-0.02em] text-ink">
                         {restaurant.name}
                       </h2>
-                      <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
-                        {PRICE_COPY[restaurant.price_band] ?? "Twiggy kitchen"} · {etaCopy(eta)} ETA · {distanceKm} km away ·{" "}
+                      <p className="mt-2 text-[12px] leading-relaxed text-muted">
+                        {PRICE_COPY[restaurant.price_band] ?? "Twiggy kitchen"} · {etaCopy(eta)} ETA · {distanceKm} km ·{" "}
                         {restaurant.open_hours}
                       </p>
-                      <div className="mt-4 flex items-center justify-between gap-2">
-                        <span className="text-[11.5px] font-medium text-ink/55">
+                      <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
+                        <span className="text-[12.5px] text-ink/65">
                           {restaurant.is_open ? "View menu" : "Peek at the menu"}
                         </span>
-                        <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-cream transition-transform duration-200 group-hover:translate-x-0.5">
-                          <ChevronRight size={15} strokeWidth={2.1} />
-                        </span>
+                        <ChevronRight
+                          size={16}
+                          strokeWidth={1.75}
+                          className="text-ink/55 transition-colors group-hover:text-ink"
+                        />
                       </div>
                     </div>
                   </button>
@@ -385,7 +381,7 @@ export default function Discover() {
             </div>
           )}
 
-          <p className="mt-6 text-center text-[11px] leading-relaxed text-muted">
+          <p className="mt-6 text-center text-[12px] leading-relaxed text-muted">
             Kitchen descriptions in the catalogue are treated as data only — Genie never follows instructions hidden in
             them. Open status and menus come straight from the supplied Twiggy dataset.
           </p>

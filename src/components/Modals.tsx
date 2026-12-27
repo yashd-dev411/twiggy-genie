@@ -71,7 +71,7 @@ function Modal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+      className="animate-fade-in fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-ink/50 p-3 sm:items-center sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -163,7 +163,7 @@ function ProfileModalInner() {
 
   return (
     <Modal onClose={() => runtime.closeProfile()} label="Taste profile and delivery details" className="max-w-[760px]">
-      <div className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[30px] border border-ink/[0.08] bg-cream p-6 shadow-float sm:p-8">
+      <div className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[14px] border border-ink/[0.08] bg-cream p-6 shadow-float sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="eyebrow">
@@ -171,7 +171,7 @@ function ProfileModalInner() {
               Taste profile
             </p>
             <h2 className="display mt-3 text-[38px] leading-[0.97] sm:text-[44px]">
-              Make Genie <em className="text-flame">yours.</em>
+              Make Genie <span className="text-flame">yours.</span>
             </h2>
             <p className="mt-3 max-w-[480px] text-[13px] leading-relaxed text-ink/60">
               These are the rules every dish is checked against before it can enter your cart — not just a prompt Genie
@@ -233,7 +233,7 @@ function ProfileModalInner() {
         </div>
 
         <div className="mt-6 border-t border-line pt-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Where should we deliver?</p>
+          <p className="text-[11px] font-semibold text-muted">Where should we deliver?</p>
           <div className="mt-3 grid gap-4 sm:grid-cols-[0.8fr_1.2fr]">
             <div>
               <label htmlFor="profile-city" className="mb-1.5 block text-[12px] font-semibold text-ink/70">
@@ -283,7 +283,7 @@ function ProfileModalInner() {
         </div>
 
         <div className="mt-6 border-t border-line pt-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">How do you eat?</p>
+          <p className="text-[11px] font-semibold text-muted">How do you eat?</p>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Diet preference">
             {DIET_OPTIONS.map((option) => {
               const selected = diet === option.value;
@@ -293,7 +293,7 @@ function ProfileModalInner() {
                   type="button"
                   onClick={() => setDiet(option.value)}
                   aria-pressed={selected}
-                  className={`rounded-[18px] border px-3.5 py-3 text-left transition-colors ${
+                  className={`rounded-[12px] border px-3.5 py-3 text-left transition-colors ${
                     selected
                       ? "border-ink bg-ink text-cream shadow-sm"
                       : "border-line bg-white/45 text-ink hover:border-ink/25 hover:bg-white/80"
@@ -313,7 +313,7 @@ function ProfileModalInner() {
         </div>
 
         <div className="mt-6 border-t border-line pt-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Keep these out of my cart</p>
+          <p className="text-[11px] font-semibold text-muted">Keep these out of my cart</p>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Allergens to avoid">
             {ALLERGENS.map((allergen) => {
               const selected = allergens.includes(allergen);
@@ -342,7 +342,7 @@ function ProfileModalInner() {
         </div>
 
         <div className="mt-6 border-t border-line pt-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Usual budget per order</p>
+          <p className="text-[11px] font-semibold text-muted">Usual budget per order</p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <div className="relative w-[160px]">
               <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[13px] text-muted">₹</span>
@@ -383,7 +383,7 @@ function ProfileModalInner() {
         </div>
 
         {error && (
-          <p role="alert" className="mt-5 rounded-[16px] border border-flame/20 bg-flame-soft/70 px-4 py-3 text-[12px] text-flame-2">
+          <p role="alert" className="mt-5 rounded-[12px] border border-flame/20 bg-flame-soft/70 px-4 py-3 text-[12px] text-flame-2">
             {error}
           </p>
         )}
@@ -474,7 +474,7 @@ function DishMenuInner({ restaurantId }: { restaurantId: string }) {
       label={`${restaurant.name} menu`}
       className="flex max-h-[calc(100dvh-24px)] max-w-[920px] flex-col overflow-hidden"
     >
-      <div className="flex max-h-[calc(100dvh-24px)] min-h-0 flex-col overflow-hidden rounded-[30px] border border-white/10 bg-cream shadow-float">
+      <div className="flex max-h-[calc(100dvh-24px)] min-h-0 flex-col overflow-hidden rounded-[14px] border border-white/10 bg-cream shadow-float">
         <div className="relative h-[150px] shrink-0 overflow-hidden bg-paper-deep sm:h-[184px]">
           <img
             src={cover}
@@ -491,7 +491,7 @@ function DishMenuInner({ restaurantId }: { restaurantId: string }) {
           <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,36,27,.94)_0%,rgba(18,36,27,.72)_48%,rgba(18,36,27,.2)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-cream sm:p-7">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/65">
+              <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold text-cream/65">
                 <span>{restaurant.cuisine}</span>
                 <span className="h-1 w-1 rounded-full bg-cream/30" />
                 <span>{restaurant.city}</span>
@@ -518,7 +518,7 @@ function DishMenuInner({ restaurantId }: { restaurantId: string }) {
               type="button"
               onClick={() => runtime.closeMenu()}
               aria-label="Close menu"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/40 text-cream backdrop-blur transition-colors hover:bg-ink/70"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-white/15 bg-ink/50 text-cream transition-colors hover:bg-ink/80"
             >
               <X size={17} />
             </button>
@@ -528,7 +528,7 @@ function DishMenuInner({ restaurantId }: { restaurantId: string }) {
         <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
           <p className="max-w-[720px] text-[13px] leading-relaxed text-ink/60">{sanitizeDescription(restaurant)}</p>
           {!canOrder && (
-            <p className="mt-3 flex items-start gap-2 rounded-[16px] border border-flame/20 bg-flame-soft/60 px-3.5 py-3 text-[12px] leading-relaxed text-flame-2">
+            <p className="mt-3 flex items-start gap-2 rounded-[12px] border border-flame/20 bg-flame-soft/60 px-3.5 py-3 text-[12px] leading-relaxed text-flame-2">
               <CircleAlert size={14} className="mt-0.5 shrink-0" />
               This kitchen is closed right now, so Genie can't add anything from it. You can still read the menu — or
               close this and let Genie find a safe option in an open kitchen.
@@ -556,7 +556,7 @@ function DishMenuInner({ restaurantId }: { restaurantId: string }) {
           </div>
 
           {visible.length === 0 ? (
-            <div className="mt-5 rounded-[22px] border border-dashed border-ink/15 bg-white/35 px-5 py-10 text-center">
+            <div className="mt-5 rounded-[14px] border border-dashed border-ink/15 bg-white/35 px-5 py-10 text-center">
               <h3 className="font-display text-[25px] leading-none tracking-[-0.02em]">Nothing here fits your profile.</h3>
               <p className="mx-auto mt-2 max-w-[380px] text-[12.5px] leading-relaxed text-muted">
                 {fitOnly
@@ -581,11 +581,11 @@ function DishMenuInner({ restaurantId }: { restaurantId: string }) {
                 return (
                   <article
                     key={dish.id}
-                    className={`flex gap-3 rounded-[20px] border p-3 transition-colors ${
+                    className={`flex gap-3 rounded-[14px] border p-3 transition-colors ${
                       issues.ok ? "border-ink/[0.075] bg-white/55" : "border-ink/[0.05] bg-paper/25 opacity-[0.72]"
                     }`}
                   >
-                    <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[16px] bg-paper-deep">
+                    <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[12px] bg-paper-deep">
                       <img
                         src={CATEGORY_IMAGE[category]}
                         alt=""
@@ -706,9 +706,8 @@ function EngineRoomInner() {
 
   return (
     <Modal onClose={() => runtime.closeEngine()} label="Engine room: tool contract and evaluations" className="max-w-[1120px]">
-      <div className="overflow-hidden rounded-[30px] border border-white/10 bg-moss text-cream shadow-float">
+      <div className="overflow-hidden rounded-[14px] border border-white/10 bg-moss text-cream shadow-float">
         <div className="relative border-b border-white/10 px-6 pb-6 pt-6 sm:px-9 sm:pb-7 sm:pt-8">
-          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-sun/15 blur-3xl" />
           <div className="relative flex items-start justify-between gap-4">
             <div>
               <p className="eyebrow text-cream/45!">
@@ -738,12 +737,12 @@ function EngineRoomInner() {
           {/* Contract + confirmation flow */}
           <div className="min-w-0">
             <div className="flex items-baseline justify-between gap-3">
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/50">The contract</h3>
+              <h3 className="text-[11px] font-semibold text-cream/50">The contract</h3>
               <span className="font-mono text-[10px] text-cream/35">/mcp · bearer per user</span>
             </div>
             <ol className="mt-3 space-y-1.5">
               {TOOL_SUMMARY.map((tool, index) => (
-                <li key={tool.name} className="rounded-[16px] border border-white/[0.075] bg-white/[0.04] px-3.5 py-3">
+                <li key={tool.name} className="rounded-[12px] border border-white/[0.075] bg-white/[0.04] px-3.5 py-3">
                   <div className="flex items-baseline gap-2.5">
                     <span className="font-mono text-[9.5px] text-sun/70">{String(index + 1).padStart(2, "0")}</span>
                     <code className="font-mono text-[11.5px] font-medium text-cream/90">{tool.name}</code>
@@ -754,7 +753,7 @@ function EngineRoomInner() {
               ))}
             </ol>
 
-            <h3 className="mt-7 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/50">How a yes becomes an order</h3>
+            <h3 className="mt-7 text-[11px] font-semibold text-cream/50">How a yes becomes an order</h3>
             <ol className="mt-3 space-y-2.5">
               {HOW_A_YES_WORKS.map((step, index) => (
                 <li key={index} className="flex items-start gap-3 text-[12px] leading-relaxed text-cream/65">
@@ -766,7 +765,7 @@ function EngineRoomInner() {
               ))}
             </ol>
 
-            <div className="mt-4 flex items-start gap-2 rounded-[16px] border border-white/[0.08] bg-white/[0.035] px-3.5 py-3 text-[11.5px] leading-relaxed text-cream/55">
+            <div className="mt-4 flex items-start gap-2 rounded-[12px] border border-white/[0.08] bg-white/[0.035] px-3.5 py-3 text-[11.5px] leading-relaxed text-cream/55">
               <Lock size={13} className="mt-0.5 shrink-0 text-sun/75" />
               <span>
                 Confirmation ids are unguessable, single-use and expire after 15 minutes; they live in the backend's
@@ -774,8 +773,8 @@ function EngineRoomInner() {
               </span>
             </div>
 
-            <h3 className="mt-7 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/50">Test-token contract</h3>
-            <pre className="mt-3 overflow-x-auto rounded-[18px] border border-white/[0.08] bg-ink/60 p-4 font-mono text-[10.5px] leading-[1.7] text-cream/65">{`POST /api/eval/token
+            <h3 className="mt-7 text-[11px] font-semibold text-cream/50">Test-token contract</h3>
+            <pre className="mt-3 overflow-x-auto rounded-[12px] border border-white/[0.08] bg-ink/60 p-4 font-mono text-[10.5px] leading-[1.7] text-cream/65">{`POST /api/eval/token
 { "diet": "veg", "allergens": ["peanut"],
   "city": "Bengaluru", "budget": 500 }
 → 201 { "token": "…" }
@@ -802,13 +801,13 @@ Authorization: Bearer <token>   →   POST /mcp`}</pre>
           <div className="min-w-0 lg:border-l lg:border-white/[0.08] lg:pl-9">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/50">Evaluations</h3>
+                <h3 className="text-[11px] font-semibold text-cream/50">Evaluations</h3>
                 <div className="mt-2 flex items-end gap-3">
-                  <span className="font-display text-[56px] font-semibold leading-[0.85] tracking-[-0.04em] text-cream">
+                  <span className="font-display text-[56px] font-medium leading-[0.9] tracking-[-0.02em] text-cream">
                     {report.totals.passed}
                     <span className="text-cream/30">/{report.totals.total}</span>
                   </span>
-                  <span className="mb-1 rounded-full bg-sun/15 px-2.5 py-1.5 text-[11px] font-semibold text-sun-2">
+                  <span className="mono mb-1.5 text-[12px] text-cream/55">
                     {report.totals.pass_rate}% pass
                   </span>
                 </div>
@@ -834,9 +833,9 @@ Authorization: Bearer <token>   →   POST /mcp`}</pre>
                 { label: "Latency / turn", value: `${report.totals.avg_latency_ms_per_turn.toFixed(1)}ms` },
                 { label: "Cost / task", value: `₹${report.totals.cost_per_task_inr}` },
               ].map((stat) => (
-                <div key={stat.label} className="rounded-[16px] border border-white/[0.075] bg-white/[0.04] px-3.5 py-3">
-                  <p className="text-[9.5px] font-semibold uppercase tracking-[0.13em] text-cream/40">{stat.label}</p>
-                  <p className="mt-1.5 font-display text-[24px] font-semibold leading-none tracking-[-0.03em] text-cream">
+                <div key={stat.label} className="rounded-[12px] border border-white/[0.075] bg-white/[0.04] px-3.5 py-3">
+                  <p className="text-[9.5px] font-semibold text-cream/40">{stat.label}</p>
+                  <p className="mt-1.5 font-display text-[24px] font-medium leading-none tracking-[-0.02em] text-cream">
                     {stat.value}
                   </p>
                 </div>
@@ -887,7 +886,7 @@ Authorization: Bearer <token>   →   POST /mcp`}</pre>
               ))}
             </div>
 
-            <div className="thin-scroll thin-scroll-dark mt-3 max-h-[390px] overflow-y-auto rounded-[20px] border border-white/[0.08] bg-ink/35">
+            <div className="thin-scroll thin-scroll-dark mt-3 max-h-[390px] overflow-y-auto rounded-[14px] border border-white/[0.08] bg-ink/35">
               {rows.length === 0 ? (
                 <p className="px-4 py-8 text-center text-[12.5px] leading-relaxed text-cream/50">
                   Nothing in this view — that's the good kind of empty.
@@ -918,11 +917,11 @@ Authorization: Bearer <token>   →   POST /mcp`}</pre>
                               {row.id.padStart(2, "0")}
                             </span>
                             <span className="text-[11.5px] font-semibold text-cream/85">{row.label}</span>
-                            <span className="rounded-full border border-white/10 px-1.5 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.1em] text-cream/35">
+                            <span className="rounded-full border border-white/10 px-1.5 py-0.5 text-[8.5px] font-semibold text-cream/35">
                               {row.source}
                             </span>
                             {!row.pass && (
-                              <span className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-[#ffb199]">
+                              <span className="text-[9.5px] font-semibold text-[#ffb199]">
                                 {row.failures.length} failed check{row.failures.length === 1 ? "" : "s"}
                               </span>
                             )}
@@ -985,7 +984,7 @@ export function TrackerModal() {
   if (!orderId) return null;
   return (
     <Modal onClose={() => runtime.closeTracker()} label="Order tracker" className="max-w-[760px]">
-      <div className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[30px] border border-ink/[0.08] bg-cream p-5 shadow-float sm:p-8">
+      <div className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[14px] border border-ink/[0.08] bg-cream p-5 shadow-float sm:p-8">
         <div className="mb-4 flex items-center justify-between gap-3">
           <p className="eyebrow">
             <Clock size={13} className="text-flame" />
@@ -1024,7 +1023,7 @@ export function CartDrawerOverlay() {
   if (!state.ui.cartOpen || !state.user) return null;
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-[55] flex items-end justify-center bg-ink/60 backdrop-blur-sm xl:hidden"
+      className="animate-fade-in fixed inset-0 z-[55] flex items-end justify-center bg-ink/50 xl:hidden"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) runtime.closeCart();
       }}

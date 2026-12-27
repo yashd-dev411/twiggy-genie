@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronRight, Clock, MapPin, ReceiptText, RotateCcw, ShieldCheck } from "lucide-react";
+import { ChevronRight, Clock, ReceiptText, RotateCcw, ShieldCheck } from "lucide-react";
 import { categoryForDish, etaCopy, getDish, inr } from "@/core/catalog";
 import type { Order, OrderStatus } from "@/core/types";
 import { runtime, useRuntime } from "@/lib";
@@ -18,15 +18,17 @@ function orderItemsSummary(order: Order): string {
 export function StatusPill({ status, quiet = false }: { status: OrderStatus; quiet?: boolean }) {
   const tone = statusTone(status);
   const styles = quiet
-    ? "bg-white/60 text-ink/70 border border-ink/[0.08]"
+    ? "border-line bg-cream text-ink/75"
     : tone === "done"
-      ? "bg-sage text-ink"
+      ? "border-sage-deep/30 bg-sage text-ink"
       : tone === "dead"
-        ? "bg-flame-soft text-flame-2"
-        : "bg-sun/70 text-ink";
+        ? "border-flame/25 bg-flame-soft text-flame-2"
+        : "border-line bg-cream text-ink";
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[10.5px] font-semibold ${styles}`}>
-      {tone === "active" && <span className="animate-breathe h-1.5 w-1.5 rounded-full bg-flame" />}
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-1 text-[11.5px] font-medium ${styles}`}
+    >
+      {tone === "active" && <span className="h-1.5 w-1.5 rounded-full bg-flame" />}
       {statusLabel(status)}
     </span>
   );
@@ -35,7 +37,7 @@ export function StatusPill({ status, quiet = false }: { status: OrderStatus; qui
 function Steps({ status }: { status: OrderStatus }) {
   if (status === "CANCELLED") {
     return (
-      <div className="rounded-[16px] border border-ink/[0.07] bg-white/45 px-3.5 py-3 text-[11.5px] leading-relaxed text-muted">
+      <div className="rounded-[10px] border border-line bg-paper/40 px-3.5 py-3 text-[12px] leading-relaxed text-muted">
         This order was cancelled before it went out for delivery. Nothing was charged online.
       </div>
     );
@@ -51,23 +53,23 @@ function Steps({ status }: { status: OrderStatus }) {
             {index > 0 && (
               <span
                 aria-hidden="true"
-                className={`absolute right-1/2 top-[5px] h-px w-full -translate-y-1/2 ${index <= activeIndex ? "bg-ink/55" : "bg-ink/10"}`}
+                className={`absolute right-1/2 top-[5px] h-px w-full -translate-y-1/2 ${index <= activeIndex ? "bg-ink/60" : "bg-ink/12"}`}
               />
             )}
             <div className="relative z-10 flex flex-col items-center gap-1.5">
               <span
                 aria-hidden="true"
-                className={`grid h-[11px] w-[11px] place-items-center rounded-full border transition-colors ${
+                className={`grid h-[11px] w-[11px] place-items-center rounded-full border ${
                   done
                     ? current
-                      ? "animate-breathe border-flame bg-flame"
+                      ? "border-flame bg-flame"
                       : "border-ink bg-ink"
                     : "border-ink/20 bg-cream"
                 }`}
               />
               <span
-                className={`w-full truncate text-center text-[9px] font-semibold uppercase tracking-[0.08em] ${
-                  done ? "text-ink/75" : "text-faint"
+                className={`w-full truncate text-center text-[10.5px] ${
+                  done ? "font-medium text-ink/80" : "text-faint"
                 }`}
               >
                 {step.label}
@@ -110,7 +112,7 @@ export function OrderTracker({
 
   if (!order) {
     return (
-      <div className="rounded-[20px] border border-ink/[0.08] bg-white/50 px-4 py-3 text-[12px] text-muted">
+      <div className="rounded-[12px] border border-line bg-paper/50 px-4 py-3 text-[12.5px] text-muted">
         This order isn't in your account any more.
       </div>
     );
@@ -129,9 +131,9 @@ export function OrderTracker({
     const firstDish = order.items[0] ? getDish(order.items[0].dish_id) : undefined;
     const image = restaurantImage(order.restaurant_id, order.cuisine);
     return (
-      <section className="overflow-hidden rounded-[24px] border border-ink/[0.1] bg-cream shadow-[0_1px_0_rgba(255,255,255,.7)_inset,0_18px_36px_-28px_rgba(22,36,28,.4)]" aria-label={`Order ${order.id}`}>
+      <section className="overflow-hidden rounded-[14px] border border-line bg-cream" aria-label={`Order ${order.id}`}>
         <div className="flex items-start gap-3 px-4 pb-3 pt-4 sm:px-5">
-          <div className="relative hidden h-12 w-12 shrink-0 overflow-hidden rounded-[15px] bg-paper-deep sm:block">
+          <div className="relative hidden h-12 w-12 shrink-0 overflow-hidden rounded-[10px] bg-paper-deep sm:block">
             <img src={image} alt="" className="h-full w-full object-cover" loading="lazy" />
             {firstDish && (
               <span className="absolute bottom-1 left-1 inline-flex h-4 w-4 items-center justify-center rounded-[4px] bg-cream/95">
@@ -142,30 +144,30 @@ export function OrderTracker({
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[9.5px] font-semibold uppercase tracking-[0.19em] text-muted">
+                <p className="text-[12px] text-muted">
                   {order.status === "CANCELLED" ? "Order cancelled" : order.status === "DELIVERED" ? "Order delivered" : "Order placed"}
                 </p>
-                <h3 className="mt-1 truncate font-display text-[21px] leading-none tracking-[-0.025em]">
+                <h3 className="mt-1 truncate font-display text-[21px] leading-none tracking-[-0.02em]">
                   {order.restaurant_name}
                 </h3>
               </div>
               <StatusPill status={order.status} />
             </div>
-            <p className="mt-1.5 truncate text-[11.5px] text-muted">
-              {order.id} · {dateTimeLabel(order.placed_at)} · {order.restaurant_name}
+            <p className="mono mt-1.5 truncate text-[11px] text-muted">
+              {order.id} · {dateTimeLabel(order.placed_at)}
             </p>
           </div>
         </div>
         <div className="px-4 sm:px-5">
           <Steps status={order.status} />
         </div>
-        <div className="mt-3.5 flex flex-wrap items-end justify-between gap-3 border-t border-ink/[0.07] px-4 py-3 sm:px-5">
+        <div className="mt-3.5 flex flex-wrap items-end justify-between gap-3 border-t border-line px-4 py-3 sm:px-5">
           <div className="min-w-0">
-            <p className="truncate text-[12.5px] font-medium text-ink/75">
-              {orderItemsSummary(order)} · <span className="font-semibold text-ink">{inr(order.total)}</span>
+            <p className="truncate text-[12.5px] text-ink/75">
+              {orderItemsSummary(order)} · <span className="mono font-medium text-ink">{inr(order.total)}</span>
             </p>
-            <p className="mt-1 flex items-center gap-1.5 text-[11px] text-muted">
-              <Clock size={11} />
+            <p className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted">
+              <Clock size={13} strokeWidth={1.75} />
               {deliveryLine(order)}
               <span className="text-faint"> · demo-speed simulator</span>
             </p>
@@ -173,7 +175,7 @@ export function OrderTracker({
           {onOpen && (
             <button type="button" onClick={onOpen} className="btn btn-quiet px-3.5! py-2! text-[12px]!">
               View order
-              <ChevronRight size={13} />
+              <ChevronRight size={14} strokeWidth={1.75} />
             </button>
           )}
         </div>
@@ -185,78 +187,70 @@ export function OrderTracker({
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[9.5px] font-semibold uppercase tracking-[0.19em] text-muted">Order {order.id}</p>
-          <h2 className="mt-1.5 font-display text-[32px] leading-[0.98] tracking-[-0.03em]">{order.restaurant_name}</h2>
-          <p className="mt-1.5 text-[12px] text-muted">
+          <p className="mono text-[12px] text-muted">Order {order.id}</p>
+          <h2 className="mt-1.5 font-display text-[30px] leading-[1.02] tracking-[-0.02em]">{order.restaurant_name}</h2>
+          <p className="mt-1.5 text-[12.5px] text-muted">
             {order.cuisine} · placed {dateTimeLabel(order.placed_at)}
           </p>
         </div>
         <StatusPill status={order.status} />
       </div>
 
-      <div className="rounded-[20px] border border-ink/[0.08] bg-white/50 px-4 py-4 sm:px-5">
+      <div className="rounded-[14px] border border-line bg-paper/40 px-4 py-4 sm:px-5">
         <Steps status={order.status} />
       </div>
 
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted">
-        <span className="inline-flex items-center gap-1.5">
-          <Clock size={12} />
-          {deliveryLine(order)}
-        </span>
-        <span className="inline-flex items-start gap-1.5">
-          <MapPin size={12} className="mt-0.5" />
-          <span>
-            {order.address.label} · {order.address.line}
-          </span>
-        </span>
-      </p>
-
-      <div className="overflow-hidden rounded-[20px] border border-ink/[0.07] bg-white/55">
-        {order.items.map((item) => {
-          const dish = getDish(item.dish_id);
-          const image = dish ? CATEGORY_IMAGE[categoryForDish(dish)] : CATEGORY_IMAGE.other;
-          return (
-            <div key={item.dish_id} className="flex items-center gap-3 border-b border-ink/[0.06] px-3.5 py-3 last:border-b-0">
-              <img src={image} alt="" className="h-12 w-12 shrink-0 rounded-[14px] object-cover" loading="lazy" />
-              <VegMark vegType={item.veg_type} />
-              <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold">{item.name}</p>
-                <p className="mt-0.5 text-[11px] text-muted">
-                  {item.qty} × {inr(item.price)}
-                  {item.allergens.length > 0 ? ` · contains ${item.allergens.map((a) => a.replace("tree_nut", "tree nuts").replace("_", " ")).join(", ")}` : ""}
-                </p>
-              </div>
-              <span className="text-[13px] font-semibold tabular-nums">{inr(item.line_total)}</span>
-            </div>
-          );
-        })}
-      </div>
+      {order.items.length > 0 && (
+        <ul className="divide-y divide-line rounded-[14px] border border-line">
+          {order.items.map((item) => {
+            const dish = getDish(item.dish_id);
+            const image = dish ? CATEGORY_IMAGE[categoryForDish(dish)] : CATEGORY_IMAGE.other;
+            return (
+              <li key={item.dish_id} className="flex items-center gap-3 px-3.5 py-2.5">
+                <img src={image} alt="" className="h-11 w-11 shrink-0 rounded-[9px] object-cover" loading="lazy" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13px] font-medium">
+                    {item.qty > 1 ? `${item.qty} × ` : ""}
+                    {item.name}
+                  </p>
+                  <p className="mono mt-0.5 text-[11.5px] text-muted">
+                    {item.qty > 1 ? `${item.qty} × ${inr(item.price)}` : "1 plate"}
+                  </p>
+                </div>
+                <span className="mono shrink-0 text-[13px]">{inr(item.line_total)}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
       <div className="grid gap-x-8 gap-y-1.5 text-[12.5px] sm:grid-cols-2">
         {orderBillRows(order).map((row) => (
-          <div key={row.label} className="flex items-center justify-between gap-3 text-ink/60">
+          <div key={row.label} className="flex items-center justify-between gap-3 text-ink/65">
             <span>{row.label}</span>
-            <span className="tabular-nums">{row.amount === 0 && row.label === "Delivery fee" ? "Free" : inr(row.amount)}</span>
+            <span className="mono">{row.amount === 0 && row.label === "Delivery fee" ? "Free" : inr(row.amount)}</span>
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-between border-t border-ink/[0.08] pt-3">
-        <span className="text-[13px] font-semibold">Paid on delivery</span>
-        <span className="font-display text-[28px] font-semibold leading-none tracking-[-0.03em] tabular-nums">{inr(order.total)}</span>
+      <div className="flex items-center justify-between border-t border-line pt-3">
+        <span className="text-[13px] font-medium">Paid on delivery</span>
+        <span className="font-display text-[28px] font-medium leading-none tracking-[-0.02em] tabular-nums">
+          {inr(order.total)}
+        </span>
       </div>
-      <p className="flex items-start gap-2 rounded-[16px] border border-ink/[0.07] bg-paper/40 px-3.5 py-3 text-[11.5px] leading-relaxed text-muted">
-        <ShieldCheck size={13} className="mt-0.5 shrink-0 text-sage-deep" />
+      <p className="flex items-start gap-2 rounded-[12px] border border-line bg-paper/40 px-3.5 py-3 text-[12px] leading-relaxed text-muted">
+        <ShieldCheck size={14} strokeWidth={1.75} className="mt-0.5 shrink-0 text-sage-deep" />
         Every line was checked against your taste profile before the kitchen saw it. Statuses advance in demo time so
         you can watch the whole journey; the ETA comes from kitchen prep plus distance.
       </p>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-3">
         {isCancelable(order.status) && (
           <button
             type="button"
             onClick={cancelOrder}
             disabled={state.busy}
-            className={`btn py-2.5! ${confirmCancel ? "bg-flame text-white hover:bg-flame-2" : "btn-quiet"}`}
+            className={`btn py-2.5! ${confirmCancel ? "btn-flame" : "btn-quiet"}`}
           >
             {confirmCancel ? "Tap again to cancel this order" : "Cancel order"}
           </button>
@@ -265,7 +259,7 @@ export function OrderTracker({
           <button
             type="button"
             onClick={() => setConfirmCancel(false)}
-            className="text-[12px] font-medium text-muted underline decoration-ink/15 underline-offset-4 hover:text-ink"
+            className="text-[12.5px] text-muted underline decoration-ink/20 underline-offset-4 hover:text-ink"
           >
             Keep my order
           </button>
@@ -280,11 +274,11 @@ export function OrderTracker({
             disabled={state.busy}
             className="btn btn-sun py-2.5!"
           >
-            <RotateCcw size={14} />
+            <RotateCcw size={15} strokeWidth={1.75} />
             Order that again
           </button>
         )}
-        {state.busy && <span className="text-[11.5px] text-muted">Genie is updating your order…</span>}
+        {state.busy && <span className="text-[12px] text-muted">Genie is updating your order…</span>}
       </div>
     </div>
   );
@@ -296,25 +290,23 @@ function OrdersView() {
 
   if (!orders.length) {
     return (
-      <div className="grain flex h-full min-h-0 flex-col overflow-hidden rounded-[30px] border border-ink/[0.08] bg-cream/[0.94] shadow-card">
+      <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[20px] border border-line bg-cream">
         <div className="thin-scroll min-h-0 flex-1 overflow-y-auto">
           <div className="mx-auto flex min-h-full w-full max-w-[900px] flex-col items-center justify-center px-6 py-14 text-center">
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-sage text-ink">
-              <ReceiptText size={28} strokeWidth={1.6} />
+            <span className="grid h-16 w-16 place-items-center rounded-[14px] bg-sage text-ink">
+              <ReceiptText size={26} strokeWidth={1.6} />
             </span>
-            <p className="eyebrow mt-6">Nothing here yet</p>
-            <h1 className="display mt-4 text-[42px] text-ink sm:text-[54px]">
-              Your first order
-              <br />
-              <em className="text-flame">is a craving away.</em>
+            <p className="eyebrow mt-5">No orders yet</p>
+            <h1 className="display mt-3 max-w-[520px] text-[36px] text-ink sm:text-[46px]">
+              Your first order starts with a craving
             </h1>
-            <p className="mt-4 max-w-[420px] text-pretty text-[14px] leading-relaxed text-ink/60">
+            <p className="mt-4 max-w-[420px] text-pretty text-[14px] leading-relaxed text-ink/65">
               When Genie places something for you, it will live here — with live status, the full bill and a one-tap
               "order that again".
             </p>
-            <button type="button" onClick={() => runtime.setView("genie")} className="btn btn-ink mt-7 py-3.5! px-5!">
+            <button type="button" onClick={() => runtime.setView("genie")} className="btn btn-ink mt-7 px-5! py-3.5!">
               Tell Genie what you're craving
-              <ChevronRight size={15} />
+              <ChevronRight size={16} strokeWidth={1.75} />
             </button>
           </div>
         </div>
@@ -324,77 +316,71 @@ function OrdersView() {
 
   const active = orders.filter((order) => statusTone(order.status) === "active").length;
   return (
-    <div className="grain flex h-full min-h-0 flex-col overflow-hidden rounded-[30px] border border-ink/[0.08] bg-cream/[0.94] shadow-card">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[20px] border border-line bg-cream">
       <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
         <div className="mx-auto w-full max-w-[980px]">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div>
+          <div className="flex flex-wrap items-end justify-between gap-5 border-b border-line pb-6">
+            <div className="min-w-0">
               <p className="eyebrow">
-                <ReceiptText size={13} className="text-flame" />
+                <ReceiptText size={15} strokeWidth={1.75} />
                 Your orders
               </p>
-              <h1 className="display mt-4 text-[46px] text-ink sm:text-[58px]">
-                From craving
-                <br />
-                <em className="text-flame">to doorstep.</em>
+              <h1 className="display mt-3 text-[38px] text-ink sm:text-[50px]">
+                From craving <span className="text-flame">to doorstep</span>
               </h1>
-              <p className="mt-3 max-w-[500px] text-pretty text-[13.5px] leading-relaxed text-ink/60">
-                {orders.length} order{orders.length === 1 ? "" : "s"}{active > 0 ? ` · ${active} still moving` : " · all settled"}. Live statuses are pushed straight into your chat with Genie.
+              <p className="mt-3 max-w-[540px] text-pretty text-[13.5px] leading-relaxed text-ink/65">
+                {orders.length} order{orders.length === 1 ? "" : "s"}
+                {active > 0 ? ` · ${active} still moving` : " · all settled"}. Live statuses are pushed straight into your
+                chat with Genie.
               </p>
             </div>
             <button type="button" onClick={() => runtime.setView("genie")} className="btn btn-ink py-3!">
               Back to Genie
-              <ChevronRight size={15} />
+              <ChevronRight size={16} strokeWidth={1.75} />
             </button>
           </div>
 
-          <div className="mt-8 space-y-3.5">
+          <div className="mt-6 space-y-4">
             {orders.map((order) => {
               const image = restaurantImage(order.restaurant_id, order.cuisine);
               const terminal = order.status === "DELIVERED" || order.status === "CANCELLED";
               return (
-                <article
-                  key={order.id}
-                  className="animate-rise rounded-[26px] border border-ink/[0.085] bg-white/58 p-3.5 shadow-[0_1px_0_rgba(255,255,255,.65)_inset] sm:p-4"
-                >
+                <article key={order.id} className="animate-rise rounded-[16px] border border-line bg-cream p-4">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                    <div className="relative h-[86px] w-full shrink-0 overflow-hidden rounded-[20px] bg-paper-deep sm:h-[92px] sm:w-[116px]">
+                    <div className="relative h-[88px] w-full shrink-0 overflow-hidden rounded-[12px] bg-paper-deep sm:h-[92px] sm:w-[116px]">
                       <img src={image} alt="" className="h-full w-full object-cover" loading="lazy" />
-                      <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-cream/95 px-2 py-1 text-[9.5px] font-semibold text-ink">
-                        {order.restaurant_name}
-                      </span>
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="truncate font-display text-[24px] leading-none tracking-[-0.025em]">
+                        <h2 className="truncate font-display text-[23px] leading-none tracking-[-0.02em]">
                           {order.restaurant_name}
                         </h2>
                         <StatusPill status={order.status} quiet />
                       </div>
-                      <p className="mt-2 line-clamp-1 text-[12.5px] text-ink/65">{orderItemsSummary(order)}</p>
-                      <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-muted">
-                        <span>{order.id}</span>
+                      <p className="mt-2 line-clamp-1 text-[13px] text-ink/70">{orderItemsSummary(order)}</p>
+                      <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-muted">
+                        <span className="mono">{order.id}</span>
                         <span className="h-1 w-1 rounded-full bg-faint" />
                         <span>{dateTimeLabel(order.placed_at)}</span>
                         <span className="h-1 w-1 rounded-full bg-faint" />
-                        <span className="inline-flex items-center gap-1">
-                          <Clock size={11} />
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock size={13} strokeWidth={1.75} />
                           {terminal ? deliveryLine(order) : `${etaCopy(order.eta_minutes)} ETA · by ${clockTime(order.deliver_by)}`}
                         </span>
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center justify-between gap-3 sm:flex-col sm:items-end">
-                      <span className="font-display text-[25px] font-semibold leading-none tracking-[-0.03em] tabular-nums">
+                      <span className="font-display text-[26px] font-medium leading-none tracking-[-0.02em] tabular-nums">
                         {inr(order.total)}
                       </span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => runtime.openTracker(order.id)}
                           className="btn btn-quiet px-3.5! py-2.5! text-[12px]!"
                         >
                           Track order
-                          <ChevronRight size={13} />
+                          <ChevronRight size={14} strokeWidth={1.75} />
                         </button>
                         {terminal && (
                           <button
@@ -404,7 +390,7 @@ function OrdersView() {
                             className="btn btn-ink px-3.5! py-2.5! text-[12px]!"
                             title={state.cart.empty ? "Rebuild this cart" : "Available once your current cart is empty"}
                           >
-                            <RotateCcw size={13} />
+                            <RotateCcw size={14} strokeWidth={1.75} />
                             Again
                           </button>
                         )}
@@ -412,7 +398,7 @@ function OrdersView() {
                     </div>
                   </div>
                   {statusTone(order.status) === "active" && (
-                    <div className="mt-3.5 rounded-[18px] border border-ink/[0.07] bg-paper/35 px-4 py-3">
+                    <div className="mt-3.5 rounded-[12px] border border-line bg-paper/40 px-4 py-3">
                       <Steps status={order.status} />
                     </div>
                   )}
@@ -420,7 +406,7 @@ function OrdersView() {
               );
             })}
           </div>
-          <p className="mt-5 text-center text-[11px] leading-relaxed text-muted">
+          <p className="mt-5 text-center text-[12px] leading-relaxed text-muted">
             Statuses advance in demo time so you can watch an order move from kitchen to doorstep. ETA is always computed
             from dish prep plus the distance to your address.
           </p>

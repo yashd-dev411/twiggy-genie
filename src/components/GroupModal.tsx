@@ -356,7 +356,7 @@ export default function GroupModal() {
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+      className="animate-fade-in fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-ink/50 p-3 sm:items-center sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) runtime.closeGroup();
       }}
@@ -367,7 +367,7 @@ export default function GroupModal() {
         aria-label="Group order"
         className="animate-pop my-auto w-full max-w-[860px]"
       >
-        <div className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[30px] border border-ink/[0.08] bg-cream p-6 shadow-float sm:p-8">
+        <div className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[14px] border border-ink/[0.08] bg-cream p-6 shadow-float sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="eyebrow">
@@ -375,7 +375,7 @@ export default function GroupModal() {
                 Group order
               </p>
               <h2 className="display mt-3 text-[34px] leading-[0.97] sm:text-[40px]">
-                One table, <em className="text-flame">one cart.</em>
+                One table, <span className="text-flame">one cart.</span>
               </h2>
               <p className="mt-3 max-w-[520px] text-[13px] leading-relaxed text-ink/60">
                 Share a code with friends. Each person adds dishes from the same kitchen. The host checks the total and
@@ -393,7 +393,7 @@ export default function GroupModal() {
           </div>
 
           {!remote && (
-            <div className="mt-6 rounded-[20px] border border-line bg-white/60 p-4 text-[13px] leading-relaxed text-ink/70">
+            <div className="mt-6 rounded-[14px] border border-line bg-white/60 p-4 text-[13px] leading-relaxed text-ink/70">
               Group ordering needs the Twiggy server. Start it with <code className="font-semibold">npx tsx server/index.ts</code>{" "}
               and open the web app from that server. The standalone browser preview keeps data on this device only.
             </div>
@@ -401,8 +401,8 @@ export default function GroupModal() {
 
           {remote && !group && (
             <div className="mt-7 grid gap-5 border-t border-line pt-6 sm:grid-cols-2">
-              <div className="rounded-[22px] border border-line bg-white/55 p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Join a group</p>
+              <div className="rounded-[14px] border border-line bg-white/55 p-5">
+                <p className="text-[11px] font-semibold text-muted">Join a group</p>
                 <label htmlFor="group-code" className="mb-1.5 mt-3 block text-[12px] font-semibold text-ink/70">
                   Group code
                 </label>
@@ -410,7 +410,7 @@ export default function GroupModal() {
                   id="group-code"
                   value={joinCode}
                   onChange={(event) => setJoinCode(event.target.value.toUpperCase().slice(0, 8))}
-                  className="field uppercase tracking-[0.2em]"
+                  className="field"
                   placeholder="ABC123"
                   autoComplete="off"
                 />
@@ -429,15 +429,15 @@ export default function GroupModal() {
                   type="button"
                   onClick={joinGroup}
                   disabled={busy}
-                  className="pill mt-4 w-full justify-center border-ink! bg-ink! px-4! py-2.5! text-[12.5px]! font-semibold! text-cream! disabled:opacity-50"
+                  className="btn btn-ink mt-4 w-full py-2.5! text-[13px]! disabled:opacity-50"
                 >
                   {busy ? <LoaderCircle size={14} className="spin-slow" /> : <Users size={14} />}
                   Join group
                 </button>
               </div>
 
-              <div className="rounded-[22px] border border-line bg-white/55 p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Host a group</p>
+              <div className="rounded-[14px] border border-line bg-white/55 p-5">
+                <p className="text-[11px] font-semibold text-muted">Host a group</p>
                 {token ? (
                   <>
                     <label htmlFor="group-kitchen" className="mb-1.5 mt-3 block text-[12px] font-semibold text-ink/70">
@@ -459,7 +459,7 @@ export default function GroupModal() {
                       type="button"
                       onClick={createGroup}
                       disabled={busy || !kitchenId}
-                      className="pill mt-4 w-full justify-center border-flame! bg-flame! px-4! py-2.5! text-[12.5px]! font-semibold! text-white! disabled:opacity-50"
+                      className="btn btn-ink mt-4 w-full py-2.5! text-[13px]! disabled:opacity-50"
                     >
                       {busy ? <LoaderCircle size={14} className="spin-slow" /> : <Plus size={14} />}
                       Start a group order
@@ -479,13 +479,13 @@ export default function GroupModal() {
           {group && (
             <div className="mt-6 border-t border-line pt-5">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-ink px-3.5 py-2 font-mono text-[15px] font-semibold uppercase tracking-[0.28em] text-cream">
+                <span className="rounded-full bg-ink px-3.5 py-2 font-mono text-[15px] font-semibold text-cream">
                   {group.code}
                 </span>
                 <button
                   type="button"
                   onClick={copyInvite}
-                  className="pill border-line! bg-white/65! px-3! py-2.5! text-[11.5px]! font-semibold!"
+                  className="btn btn-quiet bg-white! px-3.5! py-2! text-[12px]!"
                 >
                   {copied ? <Check size={13} /> : <Copy size={13} />}
                   {copied ? "Link copied" : "Copy invite link"}
@@ -494,7 +494,7 @@ export default function GroupModal() {
                   type="button"
                   onClick={refresh}
                   disabled={busy}
-                  className="pill border-line! bg-white/65! px-3! py-2.5! text-[11.5px]! font-semibold!"
+                  className="btn btn-quiet bg-white! px-3.5! py-2! text-[12px]!"
                 >
                   <RefreshCw size={13} className={busy ? "spin-slow" : ""} />
                   Refresh
@@ -517,9 +517,9 @@ export default function GroupModal() {
 
               <div className="mt-5 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Shared cart</p>
+                  <p className="text-[11px] font-semibold text-muted">Shared cart</p>
                   {group.items.length === 0 ? (
-                    <p className="mt-3 rounded-[18px] border border-dashed border-line bg-white/40 p-4 text-[12.5px] text-muted">
+                    <p className="mt-3 rounded-[12px] border border-dashed border-line bg-white/40 p-4 text-[12.5px] text-muted">
                       Nothing here yet. Add dishes from the menu below.
                     </p>
                   ) : (
@@ -527,7 +527,7 @@ export default function GroupModal() {
                       {group.items.map((item) => (
                         <li
                           key={item.id}
-                          className="flex items-center gap-2.5 rounded-[16px] border border-line bg-white/60 px-3.5 py-2.5"
+                          className="flex items-center gap-2.5 rounded-[12px] border border-line bg-white/60 px-3.5 py-2.5"
                         >
                           <VegMark vegType={item.veg_type} />
                           <div className="min-w-0 flex-1">
@@ -570,7 +570,7 @@ export default function GroupModal() {
                     ))}
                   </div>
 
-                  <div className="mt-4 rounded-[18px] border border-line bg-white/55 p-4 text-[12px] leading-relaxed text-ink/70">
+                  <div className="mt-4 rounded-[12px] border border-line bg-white/55 p-4 text-[12px] leading-relaxed text-ink/70">
                     <div className="flex justify-between"><span>Item total</span><span>{inr(group.subtotal)}</span></div>
                     <div className="mt-1 flex justify-between"><span>Delivery fee</span><span>{group.delivery_fee === 0 ? "Free" : inr(group.delivery_fee)}</span></div>
                     <div className="mt-1 flex justify-between"><span>Taxes &amp; charges</span><span>{inr(group.taxes)}</span></div>
@@ -584,7 +584,7 @@ export default function GroupModal() {
                     <div className="mt-4">
                       {isHost ? (
                         confirming ? (
-                          <div className="rounded-[18px] border border-sun bg-sun/20 p-4">
+                          <div className="rounded-[12px] border border-sun bg-sun/20 p-4">
                             <p className="text-[12.5px] leading-relaxed text-ink/80">
                               Place this group order for <strong>{inr(group.total)}</strong> from {group.restaurant.name}?
                               It will be added to your orders and sent to the kitchen.
@@ -594,7 +594,7 @@ export default function GroupModal() {
                                 type="button"
                                 onClick={checkout}
                                 disabled={busy || group.items.length === 0}
-                                className="pill border-flame! bg-flame! px-4! py-2.5! text-[12.5px]! font-semibold! text-white! disabled:opacity-50"
+                                className="btn btn-flame px-4! py-2.5! text-[13px]! disabled:opacity-50"
                               >
                                 {busy ? <LoaderCircle size={14} className="spin-slow" /> : <ShieldCheck size={14} />}
                                 Yes, place the group order
@@ -602,7 +602,7 @@ export default function GroupModal() {
                               <button
                                 type="button"
                                 onClick={() => setConfirming(false)}
-                                className="pill border-line! bg-white! px-4! py-2.5! text-[12.5px]! font-semibold!"
+                                className="btn btn-quiet px-4! py-2.5! text-[13px]!"
                               >
                                 Not yet
                               </button>
@@ -613,14 +613,14 @@ export default function GroupModal() {
                             type="button"
                             onClick={() => setConfirming(true)}
                             disabled={busy || group.items.length === 0}
-                            className="pill w-full justify-center border-ink! bg-ink! px-4! py-2.5! text-[12.5px]! font-semibold! text-cream! disabled:opacity-50"
+                            className="btn btn-ink w-full py-2.5! text-[13px]! disabled:opacity-50"
                           >
                             <ShieldCheck size={14} />
                             Review and place group order
                           </button>
                         )
                       ) : (
-                        <p className="rounded-[18px] border border-line bg-white/50 p-3.5 text-[12.5px] text-ink/65">
+                        <p className="rounded-[12px] border border-line bg-white/50 p-3.5 text-[12.5px] text-ink/65">
                           Waiting for the host{group.host_name ? ` (${group.host_name})` : ""} to review and place the order.
                           Each item is checked against the ordering profile before the order is sent.
                         </p>
@@ -635,7 +635,7 @@ export default function GroupModal() {
                         runtime.closeGroup();
                         runtime.setView("orders");
                       }}
-                      className="pill mt-4 w-full justify-center border-ink! bg-ink! px-4! py-2.5! text-[12.5px]! font-semibold! text-cream!"
+                      className="btn btn-ink mt-4 w-full py-2.5! text-[13px]!"
                     >
                       Track the order
                     </button>
@@ -650,7 +650,7 @@ export default function GroupModal() {
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Add from the menu</p>
+                  <p className="text-[11px] font-semibold text-muted">Add from the menu</p>
                   {group.status !== "open" ? (
                     <p className="mt-3 text-[12.5px] text-muted">The group cart is closed because the order is placed.</p>
                   ) : (
@@ -664,7 +664,7 @@ export default function GroupModal() {
                       />
                       <ul className="thin-scroll mt-3 max-h-[340px] space-y-2 overflow-y-auto pr-1">
                         {filteredMenu.map((dish) => (
-                          <li key={dish.id} className="flex items-center gap-2.5 rounded-[16px] border border-line bg-white/60 px-3 py-2">
+                          <li key={dish.id} className="flex items-center gap-2.5 rounded-[12px] border border-line bg-white/60 px-3 py-2">
                             <VegMark vegType={dish.veg_type} />
                             <div className="min-w-0 flex-1">
                               <p className="truncate text-[12.5px] font-semibold text-ink">{dish.name}</p>
@@ -677,7 +677,7 @@ export default function GroupModal() {
                               type="button"
                               onClick={() => addItem(dish.id)}
                               disabled={busy || !memberId}
-                              className="pill border-line! bg-white! px-3! py-2.5! text-[11.5px]! font-semibold!"
+                              className="btn btn-quiet bg-white! px-3! py-2! text-[12px]!"
                               aria-label={`Add ${dish.name} to the group cart`}
                             >
                               <Plus size={12} />
@@ -686,7 +686,7 @@ export default function GroupModal() {
                           </li>
                         ))}
                         {filteredMenu.length === 0 && (
-                          <li className="rounded-[16px] border border-dashed border-line p-3 text-[12px] text-muted">
+                          <li className="rounded-[12px] border border-dashed border-line p-3 text-[12px] text-muted">
                             No dish matches that search.
                           </li>
                         )}
@@ -704,7 +704,7 @@ export default function GroupModal() {
           )}
 
           {error && (
-            <p role="alert" className="mt-4 rounded-[16px] border border-flame/30 bg-flame/10 px-3.5 py-2.5 text-[12.5px] text-ink/80">
+            <p role="alert" className="mt-4 rounded-[12px] border border-flame/30 bg-flame/10 px-3.5 py-2.5 text-[12.5px] text-ink/80">
               {error}
             </p>
           )}
