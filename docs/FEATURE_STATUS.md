@@ -70,6 +70,6 @@ Status of every requirement in the brief. Verified locally on 24 Dec 2026.
 | Database | SQLite (`server/twiggy.db`), seeded with the supplied dataset on boot; tokens and sessions survive restarts |
 | Rate limiting | In-memory token bucket: token/signup/login strict, 300/min general, 600/min MCP; 429 + `Retry-After` |
 | Tests and verification scripts | `scripts/eval.ts`, `server/smoke.mjs`, `server/smoke-extras.mjs`, `scripts/browser-e2e.mjs` |
-| Dockerfile | Node 22 slim, single process, `/data` volume for SQLite |
-| Git history across five days / public GitHub repo | Local repository initialised with commit; **owner must push to a public GitHub repo** before submission |
-| Live deployment in incognito | **Owner step:** deploy with Docker or any Node 22 host, set `TWIGGY_DB_FILE` on a persistent disk, add the live URL to the README |
+| Dockerfile | Node 22 slim, single process, SQLite at `/data/twiggy.db` (volume attached by the host) |
+| Public GitHub repo | https://github.com/yashd-dev411/twiggy-genie |
+| Live deployment in incognito | https://twiggy-genie-production-dbce8d92.up.railway.app (Railway, Dockerfile build, volume at `/data`) |

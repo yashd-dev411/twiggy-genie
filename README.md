@@ -332,6 +332,15 @@ The server smoke test covers: token minting/validation, 8 tools with schemas, se
 
 ## Deployment
 
+**Live app:** https://twiggy-genie-production-dbce8d92.up.railway.app
+
+- Web app: https://twiggy-genie-production-dbce8d92.up.railway.app/
+- MCP endpoint: https://twiggy-genie-production-dbce8d92.up.railway.app/mcp
+- Health: https://twiggy-genie-production-dbce8d92.up.railway.app/api/health
+- Source: https://github.com/yashd-dev411/twiggy-genie
+
+It runs on Railway from the `Dockerfile` in this repo (one Node 22 service: web app, REST API and MCP on one port, SQLite at `/data/twiggy.db`). No API keys or extra services are needed. Push to `main` or run `railway up` from this folder to redeploy.
+
 A `Dockerfile` is included (Node 22 slim). It builds the web app and runs one Node process that serves the app, the restaurant cover photos (`/food/restaurants/`), `/api/*` and `/mcp` with SQLite on a persistent volume.
 
 ```bash
@@ -342,11 +351,11 @@ docker run -p 8787:8787 -v twiggy-data:/data -e CORS_ORIGIN=https://your-domain.
 # Token:    POST http://localhost:8787/api/eval/token
 ```
 
-- The image sets **`TWIGGY_DB_FILE=/data/twiggy.db`** and declares a volume at `/data`. Mount a persistent disk there so the SQLite database (dataset seed, accounts, hashed tokens, carts, orders, groups, chat) survives restarts and redeploys. Without a volume the data is lost when the container is replaced.
+- The image sets **`TWIGGY_DB_FILE=/data/twiggy.db`**. Mount a persistent volume at `/data` (Railway: add a volume with mount path `/data`) so the SQLite database (dataset seed, accounts, hashed tokens, carts, orders, groups, chat) survives restarts and redeploys. The Dockerfile has no `VOLUME` line because Railway rejects it; add the volume from the host instead.
 - Platforms that inject `PORT` work as-is (the server binds `0.0.0.0`). Terminate HTTPS at the platform proxy and disable buffering on `/api/events` (SSE); the MCP URL is `https://<your-host>/mcp`. Set `CORS_ORIGIN` to your public origin.
 - Quickest public deploys: Render/Railway/Fly.io with a Dockerfile deploy plus a persistent disk mounted at `/data`, or any small VPS with Docker and a reverse proxy.
 - Without Docker: `npm ci && npm run build`, install server deps (`npm --prefix server ci`), start `npx tsx server/index.ts` with `TWIGGY_DB_FILE` on a persistent disk. Make sure `dist/index.html` is present in the working directory. Requires Node 22.5+ for built-in SQLite.
-- A public GitHub repository is required for submission. This workspace is initialized as a git repository with a commit on `main`; to publish it under your account:
+- Public repository: https://github.com/yashd-dev411/twiggy-genie
 
 ---
 

@@ -9,7 +9,7 @@ ENV NODE_ENV=production
 
 # Web app dependencies (dev deps are needed to build and to run tsx).
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --include=dev
 
 # Server dependencies (MCP SDK + zod).
 COPY server/package.json server/package-lock.json ./server/
